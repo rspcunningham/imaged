@@ -1,0 +1,10 @@
+{
+  "mode": "learned",
+  "epochs": 200,
+  "white_mean": 0.2782411991683182,
+  "white_cv": 0.08358314189999079,
+  "elapsed_seconds": 50.41558896400011,
+  "losses_finite": true,
+  "final_loss": 0.00046777655370533466,
+  "best_loss": 0.00046777655370533466
+}

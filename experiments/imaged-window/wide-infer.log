@@ -1,0 +1,2 @@
+wide syn {'model': 'wide', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'halo_percent': 9.014217035371775, 'planted_rim_percent': 25.059372301729567, 'finest_gaps_of_four': 1, 'finest_intensity_rmse': 0.4495493041250825, 'whole_amplitude_rmse': 0.06808289140462875} 0.0
+wide july {'model': 'wide', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'square': np.float64(0.27774028419776114), 'g81': np.float64(0.2909027862338101), 'g86': np.float64(0.29680062974619636)} 0.0

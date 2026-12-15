@@ -1,0 +1,5 @@
+{
+  "model": "wide",
+  "checkpoint": "weights.pt",
+  "sha256": "dc680b844ba2cbc17312e7632d59b5244ed990d23a6444f66c8da3193308e543"
+}

@@ -1,0 +1,49 @@
+model chart    halo0  halo_mean  score0  score_mean  score_min  score_max  score_std  rms_shift  spatial_contrast  shift_vs_contrast  parity_share  control8  shift1  shift2  shift4  gaps  perfect_count  planted  whole_error  alt_mod  alt_mod_mean
+ base   syn 17.58825   16.07817 0.34063     0.34351    0.31024    0.38684    0.01676    0.16481           0.40495            0.40698       0.33001       0.0 0.19778 0.16412 0.15528   4.0           64.0 28.41079      0.06567      NaN           NaN
+ base  july  9.36361    8.86924 0.13883     0.12730    0.05583    0.21254    0.03619    0.16166           0.25152            0.64276       0.46292       0.0 0.22463 0.14522 0.14421   NaN            NaN      NaN          NaN  0.13695       0.11271
+ wide   syn  9.01422   12.54489 0.44955     0.43311    0.40948    0.45105    0.00958    0.10724           0.31581            0.33958       0.48912       0.0 0.13735 0.09501 0.10155   1.0            7.0 25.05937      0.06808      NaN           NaN
+ wide  july 11.58729   11.15808 0.07668     0.05003    0.02401    0.08873    0.01665    0.10469           0.17930            0.58389       0.71721       0.0 0.15325 0.07019 0.07478   NaN            NaN      NaN          NaN  0.06671       0.04652
+slide   syn 13.04878   14.17558 0.28100     0.28436    0.27505    0.29236    0.00678    0.10898           0.49854            0.21861       1.00000       0.0 0.16412 0.00000 0.00000   4.0           64.0 25.73466      0.05125      NaN           NaN
+slide  july 19.22962   18.81622 0.29014     0.26647    0.23364    0.29014    0.02079    0.17397           0.31993            0.54377       1.00000       0.0 0.27181 0.00000 0.00000   NaN            NaN      NaN          NaN  0.21985       0.21180
+ both   syn 14.38057   15.09110 0.38453     0.38235    0.37212    0.38891    0.00622    0.10414           0.36629            0.28431       1.00000       0.0 0.15664 0.00000 0.00000   4.0           64.0 23.66617      0.05392      NaN           NaN
+ both  july 23.23292   20.83227 0.12379     0.09769    0.04659    0.12435    0.03165    0.12853           0.23775            0.54061       1.00000       0.0 0.19879 0.00000 0.00000   NaN            NaN      NaN          NaN  0.11871       0.09224
+pixel   syn  3.32269    3.32269 0.28280     0.28280    0.28280    0.28280    0.00000    0.00000           0.42991            0.00000           NaN       0.0 0.00000 0.00000 0.00000   4.0           64.0 17.07917      0.05395      NaN           NaN
+pixel  july 17.88603   17.88603 0.09001     0.09001    0.09001    0.09001    0.00000    0.00000           0.24061            0.00000           NaN       0.0 0.00000 0.00000 0.00000   NaN            NaN      NaN          NaN  0.09614       0.09614
+  cnn   syn  5.71323    5.71323 0.25264     0.25264    0.25264    0.25264    0.00000    0.00000           0.49780            0.00000           NaN       0.0 0.00000 0.00000 0.00000   4.0           64.0 21.85946      0.05921      NaN           NaN
+  cnn  july 28.61568   28.61568 0.39960     0.39960    0.39960    0.39960    0.00000    0.00000           0.41356            0.00000           NaN       0.0 0.00000 0.00000 0.00000   NaN            NaN      NaN          NaN  0.35507       0.35507
+base PyTorch vs native 0.0
+wide PyTorch vs native 0.0
+slide PyTorch vs native 2.682209014892578e-07
+both PyTorch vs native 2.384185791015625e-07
+pixel PyTorch vs native 6.258487701416016e-07
+[{'model': 'base', 'axis': 'X', 'before': 0.22956582903862, 'after': 0.9527320861816406}, {'model': 'base', 'axis': 'Y', 'before': 0.11178592592477798, 'after': 0.8736854791641235}, {'model': 'wide', 'axis': 'X', 'before': 0.47027572989463806, 'after': 0.9533406496047974}, {'model': 'wide', 'axis': 'Y', 'before': 0.36551710963249207, 'after': 0.9471068978309631}, {'model': 'slide', 'axis': 'X', 'before': 0.0020325437653809786, 'after': 0.9097846746444702}, {'model': 'slide', 'axis': 'Y', 'before': 0.007871028035879135, 'after': 0.9010006785392761}, {'model': 'both', 'axis': 'X', 'before': 0.26915112137794495, 'after': 1.0204226970672607}, {'model': 'both', 'axis': 'Y', 'before': 0.12342197448015213, 'after': 0.9000675678253174}, {'model': 'pixel', 'axis': 'X', 'before': 0.28206324577331543, 'after': 0.9524909853935242}, {'model': 'pixel', 'axis': 'Y', 'before': 0.10715913027524948, 'after': 0.964455246925354}, {'model': 'cnn', 'axis': 'X', 'before': 0.0, 'after': 1.0173593759536743}, {'model': 'cnn', 'axis': 'Y', 'before': 0.0, 'after': 0.9248722791671753}]
+Scored 16
+Scored 32
+Scored 48
+Scored 64
+base 0.06793887790990993 0.052991391537943855
+wide 0.07425300078466535 0.061585188581375405
+slide 0.060442069137934595 0.05031248991144821
+both 0.0672994208871387 0.05822263078880496
+pixel 0.06490110664162785 0.04919192471425049
+cnn 0.06558375846361741 0.04315791456610896
+base syn grid period 8 max disagreement within equivalent positions 0.0
+base july grid period 8 max disagreement within equivalent positions 0.0
+wide syn grid period 8 max disagreement within equivalent positions 0.0
+wide july grid period 8 max disagreement within equivalent positions 0.0
+slide syn grid period 2 max disagreement within equivalent positions 0.0
+slide july grid period 2 max disagreement within equivalent positions 0.0
+both syn grid period 2 max disagreement within equivalent positions 0.0
+both july grid period 2 max disagreement within equivalent positions 0.0
+pixel syn grid period 1 max disagreement within equivalent positions 0.0
+pixel july grid period 1 max disagreement within equivalent positions 0.0
+cnn syn grid period 1 max disagreement within equivalent positions 0.0
+cnn july grid period 1 max disagreement within equivalent positions 0.0
+model  synthetic_mean_error  synthetic_no_shift  synthetic_shift  synthetic_4_of_4_count  synthetic_rim  july_shift  july_modulation  july_rim  scene_error  interior
+ base               0.34351             0.34063          0.16481                    64.0       16.07817     0.16166          0.12730   8.86924      0.06794   0.05299
+ wide               0.43311             0.44955          0.10724                     7.0       12.54489     0.10469          0.05003  11.15808      0.07425   0.06159
+slide               0.28436             0.28100          0.10898                    64.0       14.17558     0.17397          0.26647  18.81622      0.06044   0.05031
+ both               0.38235             0.38453          0.10414                    64.0       15.09110     0.12853          0.09769  20.83227      0.06730   0.05822
+pixel               0.28280             0.28280          0.00000                    64.0        3.32269     0.00000          0.09001  17.88603      0.06490   0.04919
+  cnn               0.25264             0.25264          0.00000                    64.0        5.71323     0.00000          0.39960  28.61568      0.06558   0.04316
+All chart modes, grid shifts, arrow keys and crop bounds passed. 1014 draws

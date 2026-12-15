@@ -1,0 +1,2 @@
+both syn {'model': 'both', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'halo_percent': 14.380568219013966, 'planted_rim_percent': 23.666170544974996, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.3845279036811887, 'whole_amplitude_rmse': 0.05392444133758545} 0.0
+both july {'model': 'both', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'square': np.float64(0.32458284181588637), 'g81': np.float64(0.3206596281473977), 'g86': np.float64(0.3091058053059039)} 0.0

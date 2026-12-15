@@ -1,0 +1,2 @@
+slide syn {'model': 'slide', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'halo_percent': 13.048776700353937, 'planted_rim_percent': 25.734661679333627, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.2809986708588613, 'whole_amplitude_rmse': 0.05125357210636139} 0.0
+slide july {'model': 'slide', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'square': np.float64(0.30180580807122953), 'g81': np.float64(0.32365400643111625), 'g86': np.float64(0.3005458784477256)} 0.0

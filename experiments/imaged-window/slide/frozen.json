@@ -1,0 +1,5 @@
+{
+  "model": "slide",
+  "checkpoint": "weights.pt",
+  "sha256": "1e5013f045d62177ed6de18406204c8081058999d255eeba3cf4193aedad2b7e"
+}

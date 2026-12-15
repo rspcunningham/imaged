@@ -1,0 +1,2 @@
+cnn syn {'model': 'cnn', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'halo_percent': 5.713231309757738, 'planted_rim_percent': 21.859460151723486, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.25263868035956616, 'whole_amplitude_rmse': 0.05921224132180214} 0.0
+cnn july {'model': 'cnn', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'square': np.float64(0.3615247695392075), 'g81': np.float64(0.3415286596311651), 'g86': np.float64(0.3092382704029265)} 0.0

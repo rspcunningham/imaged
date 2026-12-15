@@ -1,0 +1,11 @@
+{
+  "mode": "frozen",
+  "epochs": 200,
+  "device": "cpu",
+  "white_mean": 0.2544728521814036,
+  "white_cv": 0.09505864035874313,
+  "elapsed_seconds": 78.61538484800002,
+  "losses_finite": true,
+  "final_loss": 0.0007657280657440424,
+  "best_loss": 0.0007657280657440424
+}

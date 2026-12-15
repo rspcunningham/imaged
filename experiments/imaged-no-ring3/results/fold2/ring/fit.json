@@ -1,0 +1,10 @@
+{
+  "mode": "ring",
+  "epochs": 200,
+  "white_mean": 0.27734256188180184,
+  "white_cv": 0.08455648445542448,
+  "elapsed_seconds": 54.26878321899994,
+  "losses_finite": true,
+  "final_loss": 0.0004904060042463243,
+  "best_loss": 0.0004904060042463243
+}

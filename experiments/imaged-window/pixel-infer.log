@@ -1,0 +1,2 @@
+pixel syn {'model': 'pixel', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'halo_percent': 3.322693779958863, 'planted_rim_percent': 17.079168186750525, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.2827951203934527, 'whole_amplitude_rmse': 0.05394529923796654} 0.0
+pixel july {'model': 'pixel', 'dy': 0, 'dx': 0, 'interior_change': 0.0, 'square': np.float64(0.310999056634417), 'g81': np.float64(0.30762206390681507), 'g86': np.float64(0.2930174376299078)} 0.0

@@ -1,5 +1,7 @@
 ## Imaging As Gradient Descent (ImAGeD)
 
+**Experimental branch** · [Full research record](experiments/README.md) · [Mac continuation](experiments/MAC.md) · [All figures](experiments/FIGURES.md)
+
 A Python/PyTorch library for Fourier ptychographic microscopy: reconstructing a high-resolution sample from low-resolution captures taken under different illumination angles.
 
 It jointly fits the sample, lens aberrations and aperture radius, illumination brightness, and background light through a differentiable microscope model.

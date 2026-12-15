@@ -1,0 +1,5 @@
+{
+  "model": "pixel",
+  "checkpoint": "weights.pt",
+  "sha256": "5c6ffdcae49d52ca1b0f572425ebf8aa307f84d187d82a49e402e8f25aa5c50c"
+}
