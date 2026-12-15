@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImAGeD · Checkpoint viewer</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152e44;--muted:#52667a;--rule:#d7dfe6;--blue:#006982;--orange:#b5410f;--paper:#fff;--bg:#f4f7f8}
+body{margin:0 auto;padding:30px 34px 50px;max-width:1130px;background:var(--paper);font:15px/1.45 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-bottom:18px}
+p,h1,h2{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-1.2px;margin:.3em 0}
+p{color:var(--muted)}small,.label{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.8px;text-transform:uppercase}
+button,select{background:white;color:var(--ink);border:1px solid #b3c2cc;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--blue);background:#f4fafb}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #4aa7bc}
+button.active{color:#fff;background:var(--ink);border-color:var(--ink)}
+#switch{display:flex;gap:6px;align-items:center}
+.ctrl{border-block:1px solid var(--rule);display:flex;gap:18px;align-items:center;margin:6px 0 24px;padding:15px 0}
+.current{flex:none;min-width:122px;display:flex;align-items:baseline;gap:8px}
+#step{font-size:27px;font-weight:680}
+input{accent-color:var(--blue);min-width:100px;flex:1;cursor:ew-resize}
+.presets{display:flex;gap:5px}.presets button{padding:6px 12px}
+main{display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:3.6%}
+canvas{display:block;max-width:100%;height:auto;cursor:crosshair}
+.image{width:100%;aspect-ratio:1;display:block;object-fit:contain;border-radius:4px}
+figure{margin:0}figcaption{color:var(--muted);font-size:13px;margin:9px 0}
+h2{font-size:18px;letter-spacing:-.4px;font-weight:670}
+.charttop{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.charttop select{padding:5px 8px;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 17px;font-size:13px;margin:10px 0 2px}
+.legend span:before{content:"";display:inline-block;width:16px;height:3px;background:currentColor;vertical-align:middle;margin-right:5px}
+table{margin-top:12px;width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--rule);padding:7px 1px;text-align:right}
+td:first-child,th:first-child{text-align:left} th{font-size:12px;color:var(--muted)}td:nth-child(2){font-weight:650}
+footer{margin-top:23px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;display:grid;gap:7px;max-width:1020px}
+@media(max-width:790px){body{padding:18px}main{display:flex;flex-direction:column;gap:10px}.ctrl{gap:10px;flex-wrap:wrap}.current{min-width:90px}#step{font-size:23px}.presets{width:100%}.presets button{flex:1}figure{max-width:420px;width:100%;margin:auto}}
+</style>
+<header>
+<div><small>ImAGeD &nbsp; / &nbsp; July 2026 resolution target</small>
+<h1>Reconstruction over 1,000 updates</h1>
+<p>97 training views · 32 held-out views · Per-LED backgrounds · Ring 3 excluded</p></div>
+<label id="switch">Fold <select id="fold"></select></label>
+</header>
+<div class="ctrl">
+<div class="current"><span class="label">Step</span> <output id="step" for="slider"></output></div>
+<input type="range" id="slider" min="0" max="52" value="20" aria-label="Saved checkpoint">
+<div class="presets"><button data-step="0">Start</button><button data-step="200">200</button><button data-step="500">500</button><button data-step="1000">1,000</button></div>
+</div>
+<main>
+<figure><img class="image" id="recon" width="448" height="448" alt="Reconstructed intensity at selected step">
+<figcaption>Intensity from 0 to 1.4 times the white-patch mean. Each displayed pixel averages a 2 × 2 block of the reconstructed image.</figcaption></figure>
+<section><div class="charttop"><h2>Prediction loss</h2>
+<select aria-label="Chart view" id="view"><option value="all">Full run</option><option value="late">From step 200</option><option value="region">Image regions</option></select></div>
+<div id="legend" class="legend"></div>
+<canvas id="plot" width="1200" height="542" aria-label="Prediction loss versus optimizer updates. Select a checkpoint using the slider above."></canvas>
+<p id="chartnote" style="font-size:13px"></p>
+<table><thead><tr><th>Measure</th><th>Selected</th><th>Step 200</th><th>Change</th></tr></thead><tbody id="numbers"></tbody></table>
+</section>
+</main>
+<footer>
+<p><b>How to read this.</b> Move the slider or click the chart. The slider visits saved checkpoints, which are more frequent early in training. The chart uses the actual update number. Values refer to the selected fold.</p>
+<p><b>Loss.</b> Amplitude MSE × 1,000 on a common intensity scale. Both training and held-out predictions use gain and background fitted on separate pixels. The center LED initializes the fit and is excluded from both curves. The neighbor baseline averages the two adjacent training images and uses the same calibration rule. Regional scores use a different calibration mask away from the chart regions.</p>
+<p><b>Chart detail.</b> White-patch variation is the standard deviation divided by its mean. Bar response is a fitted sinusoid at the nominal frequency, summarized by the median across regions. A stronger response can accompany artifacts. All folds show the same target.</p></footer>
+<script>
+const DATA=__IMAGED_DATA__;
+const el=id=>document.getElementById(id), fmt=x=>x.toFixed(4), colors=['#006982','#b5410f','#687b90'];
+const slider=el('slider'), fold=el('fold'), view=el('view'), plot=el('plot'), ctx=plot.getContext('2d');
+DATA.forEach((_,k)=>fold.add(new Option(k,k)));
+const series=()=>DATA[+fold.value];
+const choose=step=>{slider.value=series().findIndex(d=>d.step===step); if(step<200&&view.value==='late')view.value='all'; render()};
+function chart(d){
+ const late=view.value==='late', local=view.value==='region';
+ const lower=late?200:0, data=series().filter(a=>a.step>=lower);
+ const keys=local?['bars9_err','bars8_err','white_err']:late?['train','held']:['train','held','calibrated_interpolation'];
+ const labels=local?['Group 9','Group 8','White patch']:['Training','Held out','Neighbors'];
+ el('legend').innerHTML=keys.map((a,i)=>'<span style="color:'+colors[i]+'">'+labels[i]+'</span>').join('');
+ const all=keys.flatMap(k=>data.map(v=>v[k]*1e3)), max=Math.max(...all), min=Math.min(...all), pad=.085*(max-min),lo=min-pad,hi=max+pad;
+ const x=v=>70+(v-lower)/(1000-lower)*504, y=v=>224-206*(v-lo)/(hi-lo);
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,600,271);ctx.fillStyle='#52667a';ctx.font='14px sans-serif';
+ function line(x1,y1,x2,y2,color,width){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ for(let i=0;i<5;i++){
+   const v=lo+(hi-lo)*i/4;line(70,y(v),574,y(v),'#d7dfe6',1);ctx.textAlign='right';ctx.fillText(v.toFixed(hi-lo<.3?3:2),60,y(v)+4)
+ }
+ ctx.textAlign='center';for(let j=lower;j<=1000;j+=200){ctx.fillText(j.toLocaleString('en-US'),x(j),245)}
+ ctx.fillText('Optimizer updates',322,267);
+ line(x(d.step),12,x(d.step),225,'#708494',1.1);
+ keys.forEach((key,i)=>{
+   ctx.beginPath();ctx.setLineDash(i==2?[5,3]:[]);data.forEach((p,j)=>j==0?ctx.moveTo(x(p.step),y(1e3*p[key])):ctx.lineTo(x(p.step),y(1e3*p[key])));
+   ctx.strokeStyle=colors[i];ctx.lineWidth=2.6;ctx.stroke();ctx.setLineDash([]);
+   ctx.beginPath();ctx.arc(x(d.step),y(1e3*d[key]),4.8,0,2*Math.PI);ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1;ctx.stroke();
+ });
+ const low=series().reduce((a,b)=>a.held<=b.held?a:b);
+ el('chartnote').textContent=local?'Regional curves score separate areas of the resolution target.':'Lowest held-out loss in this fold occurs at step '+low.step+'.';
+}
+function render(){
+ const d=series()[+slider.value], base=series().find(x=>x.step===200);
+ if(view.value==='late'&&d.step<200)view.value='all';
+ el('step').textContent=d.step.toLocaleString('en-US');slider.setAttribute('aria-valuetext','Step '+d.step);
+ el('recon').src='data:image/png;base64,'+d.image;
+ el('recon').alt='Reconstructed intensity, fold '+d.fold+', step '+d.step;
+ document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('active',+b.dataset.step===d.step));
+ const rows=[['Training loss','train',1000],['Held-out loss','held',1000],['White variation','white_cv',100],['Group 8 response','g8_median',1],['Group 9 response','g9_median',1]];
+ el('numbers').innerHTML=rows.map(([lab,key,f])=>{
+   const display=v=>f==100?(v*100).toFixed(2)+'%':fmt(v*f);
+   const p=100*(d[key]/base[key]-1);
+   return '<tr><td>'+lab+'</td><td>'+display(d[key])+'</td><td>'+display(base[key])+'</td><td>'+(p>0?'+':'')+p.toFixed(1)+'%</td></tr>'
+ }).join('');
+ chart(d);
+}
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>choose(+b.dataset.step));
+slider.oninput=render;fold.onchange=render;view.onchange=()=>view.value==='late'&&series()[+slider.value].step<200?choose(200):render();
+plot.onclick=e=>{
+ const lower=view.value==='late'?200:0;
+ const pos=lower+(e.offsetX/plot.clientWidth*600-70)/504*(1000-lower);
+ choose(series().filter(d=>d.step>=lower).reduce((a,b)=>Math.abs(a.step-pos)<Math.abs(b.step-pos)?a:b).step)
+};
+render();
+</script>
+</html>

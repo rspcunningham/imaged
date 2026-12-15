@@ -1,0 +1,171 @@
+{
+  "sensor": 144,
+  "ratio": 4,
+  "pixel_um": 0.1037037037037037,
+  "clear_amplitude": 0.55,
+  "dark_amplitude": 1e-06,
+  "white_rect": [
+    80,
+    534,
+    495,
+    556
+  ],
+  "squares": [
+    {
+      "id": 0,
+      "cx": 72,
+      "cy": 74,
+      "kind": "plain",
+      "angle": 0,
+      "half": 35.5
+    },
+    {
+      "id": 1,
+      "cx": 211,
+      "cy": 74,
+      "kind": "planted",
+      "angle": 0,
+      "half": 35.5
+    },
+    {
+      "id": 2,
+      "cx": 354,
+      "cy": 77,
+      "kind": "plain",
+      "angle": 0,
+      "half": 35.5
+    },
+    {
+      "id": 3,
+      "cx": 493,
+      "cy": 77,
+      "kind": "planted",
+      "angle": 0,
+      "half": 35.5
+    },
+    {
+      "id": 4,
+      "cx": 75,
+      "cy": 208,
+      "kind": "plain",
+      "angle": 0,
+      "half": 35.5
+    },
+    {
+      "id": 5,
+      "cx": 211,
+      "cy": 208,
+      "kind": "slant",
+      "angle": 12,
+      "half": 35.5
+    },
+    {
+      "id": 6,
+      "cx": 354,
+      "cy": 208,
+      "kind": "phase",
+      "angle": 0,
+      "half": 35.5
+    },
+    {
+      "id": 7,
+      "cx": 493,
+      "cy": 208,
+      "kind": "mixed",
+      "angle": 0,
+      "half": 35.5
+    }
+  ],
+  "bars": [
+    {
+      "group": 8,
+      "element": 1,
+      "axis": "X",
+      "frequency_lpmm": 256.0,
+      "pitch": 37.667410714285715,
+      "cx": 76,
+      "cy": 341
+    },
+    {
+      "group": 8,
+      "element": 5,
+      "axis": "X",
+      "frequency_lpmm": 406.3746693038589,
+      "pitch": 23.728981826982135,
+      "cx": 201,
+      "cy": 341
+    },
+    {
+      "group": 9,
+      "element": 1,
+      "axis": "X",
+      "frequency_lpmm": 512.0,
+      "pitch": 18.833705357142858,
+      "cx": 300,
+      "cy": 341
+    },
+    {
+      "group": 9,
+      "element": 2,
+      "axis": "X",
+      "frequency_lpmm": 574.7005687343988,
+      "pitch": 16.77892396051142,
+      "cx": 396,
+      "cy": 341
+    },
+    {
+      "group": 9,
+      "element": 3,
+      "axis": "X",
+      "frequency_lpmm": 645.0795775461753,
+      "pitch": 14.948321848193839,
+      "cx": 492,
+      "cy": 341
+    },
+    {
+      "group": 8,
+      "element": 1,
+      "axis": "Y",
+      "frequency_lpmm": 256.0,
+      "pitch": 37.667410714285715,
+      "cx": 76,
+      "cy": 470
+    },
+    {
+      "group": 8,
+      "element": 5,
+      "axis": "Y",
+      "frequency_lpmm": 406.3746693038589,
+      "pitch": 23.728981826982135,
+      "cx": 201,
+      "cy": 470
+    },
+    {
+      "group": 9,
+      "element": 1,
+      "axis": "Y",
+      "frequency_lpmm": 512.0,
+      "pitch": 18.833705357142858,
+      "cx": 300,
+      "cy": 470
+    },
+    {
+      "group": 9,
+      "element": 2,
+      "axis": "Y",
+      "frequency_lpmm": 574.7005687343988,
+      "pitch": 16.77892396051142,
+      "cx": 396,
+      "cy": 470
+    },
+    {
+      "group": 9,
+      "element": 3,
+      "axis": "Y",
+      "frequency_lpmm": 645.0795775461753,
+      "pitch": 14.948321848193839,
+      "cx": 492,
+      "cy": 470
+    }
+  ]
+}

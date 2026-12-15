@@ -1,0 +1,13 @@
+1 GAS 0 loss 0.0019858 halo 0.256 width 0.7500 time 0.5
+1 GAS 10 loss 0.0008480 halo 0.141 width 0.6391 time 6.4
+1 GAS 50 loss 0.0005263 halo 0.156 width 0.5718 time 30.5
+1 GAS 100 loss 0.0004791 halo 0.229 width 0.6483 time 57.2
+1 GAS 200 loss 0.0004557 halo 0.262 width 0.6507 time 108.5
+1 GAS 300 loss 0.0004478 halo 0.283 width 0.6543 time 165.9
+1 GAS 400 loss 0.0004438 halo 0.301 width 0.6551 time 223.7
+1 GAS 500 loss 0.0004414 halo 0.313 width 0.6551 time 278.4
+1 GAS 600 loss 0.0004396 halo 0.324 width 0.6548 time 340.5
+1 GAS 700 loss 0.0004381 halo 0.330 width 0.6554 time 394.4
+1 GAS 800 loss 0.0004370 halo 0.334 width 0.6553 time 446.9
+1 GAS 900 loss 0.0004362 halo 0.338 width 0.6552 time 501.9
+1 GAS 1000 loss 0.0004355 halo 0.344 width 0.6551 time 556.9

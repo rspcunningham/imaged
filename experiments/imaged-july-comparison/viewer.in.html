@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>July chart · reconstruction comparison</title>
+<style>
+*{box-sizing:border-box}body{max-width:1380px;margin:auto;padding:2.2rem 3%;font:16px/1.42 system-ui,sans-serif;color:#142d42;background:#f5f7f8}
+p{margin:.3rem 0 1rem;color:#4b6271}small{color:#4b6271}h1{margin:0;font-size:clamp(22px,3vw,34px);line-height:1.2;letter-spacing:-.03em}
+label,select,button{font:inherit;font-weight:550;font-size:.96rem}select,button{background:white;border:1px solid #a7bac7;border-radius:6px;padding:.42rem;color:inherit}
+button{cursor:pointer}button:hover{background:#e5f4f3}.toolbar,label{display:flex;align-items:center;gap:.58rem}.toolbar{flex-wrap:wrap;gap:1.2rem;margin:1.3rem 0}
+section{display:grid;gap:1.2rem;grid-template-columns:repeat(2,minmax(0,1fr))}article{min-width:0}
+article select{font-size:1.05rem;width:100%;margin-bottom:.5rem;font-weight:680}
+#left{color:#a43b17}#right{color:#00786e}canvas{width:100%;display:block;background:#dae3ea;cursor:crosshair;touch-action:manipulation}
+.metrics{font-size:.95rem;font-variant-numeric:tabular-nums;margin:.6rem 0 1.15rem;display:flex;column-gap:1.15rem;flex-wrap:wrap}
+input{accent-color:#00786e}details{margin-top:1rem}summary{font-weight:bold;cursor:pointer}.foot{color:#4b6271;font-size:14px}
+@media(max-width:640px){body{padding-top:1rem}.toolbar{gap:.65rem}section{gap:.45rem}.metrics,article select{font-size:.8rem}.metrics span{width:100%}article select{padding:.2rem}}
+</style>
+<main>
+<h1>July resolution chart</h1>
+<p>Compare fits on the same LED split. Select a point in either image to magnify it in both.</p>
+<div class="toolbar">
+<label>Split <select id="fold"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>Updates <select id="step"><option>200</option><option>500</option><option selected value="1000">1,000</option></select></label>
+<label>View <select id="view"><option value="all">Full field</option><option value="g9">Fine bars</option><option value="edge">Lower bars</option><option value="white">White patch</option><option value="point">Selected point</option></select></label>
+<button id="reset">Reset view</button><label><input type="checkbox" id="lines">Show measurement sites</label>
+</div>
+<section>
+<article><select id="left" aria-label="Left reconstruction"></select><canvas width="896" height="896" aria-label="Left intensity"></canvas><div class="metrics"></div></article>
+<article><select id="right" aria-label="Right reconstruction"></select><canvas width="896" height="896" aria-label="Right intensity"></canvas><div class="metrics"></div></article>
+</section>
+<div class="foot">Gray represents the mean white-patch intensity. The scale runs from black at zero to white at twice the reference. All images show individual fits. Ring 3 is excluded.</div>
+<details><summary>How to read the measurements</summary>
+<p>Halo is the mean peak above the white reference at three edges (orange). Cyan rectangles show the ten outer bar flanks with at least 36 clear object pixels. The dashed box marks the white patch. The overlay uses the original coordinates for every fit.</p>
+<p>Test error is square-root intensity MSE × 1,000 for 32 held-out LEDs. Fine bars use six group 9 rectangles for the 27 outer test LEDs. The held-out LED gain and background are fitted on separate pixels. Lower is better for both errors. Splits 1–3 compare the two main fits. All four combinations were fitted on split 0.</p></details>
+</main>
+<script>
+const $=s=>document.getElementById(s),names={SN:"Sigmoid · original",DS:"Direct · smooth",SS:"Sigmoid · smooth",DN:"Direct · original"},flanks=__LINES__;
+const data=__DATA__;
+let point=[448,448],current=[0,0,896],generation=0;
+const areas={all:[448,448,896],g9:[579,206,338],edge:[455,542,590],white:[506,740,238]};
+function sync(){
+  for(const [i,key] of ['left','right'].entries()){
+    const select=$(key),v=select.value;
+    const keys=$('fold').value==='0'?['SN','DS','SS','DN']:['SN','DS'];
+    select.replaceChildren(...keys.map(k=>new Option(names[k],k)));
+    select.value=keys.includes(v)?v:keys[i];
+  }
+  if($('left').value===$('right').value)$('right').value=$('left').value==='SN'?'DS':'SN';
+  render();
+}
+function render(){
+  const token=++generation;
+  const [cx,cy,n]=areas[$('view').value]||[...point,212],bound=v=>Math.min(896-n,Math.max(0,Math.round(v-n/2)));
+  const x=bound(cx),y=bound(cy);current=[x,y,n];
+  for (const article of document.querySelectorAll('article')){
+    const ds=data[[$('fold').value,$('step').value,article.querySelector('select').value].join('-')];
+    const m=article.querySelector('.metrics');
+    m.innerHTML='<span>Halo <b>'+ds.halo.toFixed(1)+'%</b></span><span>Test <b>'+ds.held.toFixed(4)+'</b></span><span>Fine bars <b>'+ds.g9.toFixed(4)+'</b></span>';
+    const c=article.querySelector('canvas'),g=c.getContext('2d'),img=new Image();
+    img.onload=()=>{
+      if(token!==generation)return;
+      g.imageSmoothingEnabled=false;g.drawImage(img,x,y,n,n,0,0,896,896);
+      if(!$('lines').checked)return;
+      g.save();g.scale(896/n,896/n);g.translate(-x,-y);g.lineWidth=2*n/896;g.strokeStyle='#62ffed';
+      for(const q of flanks){
+        const z=q.boundary,d=36*q.side,w=q.hi-q.lo;
+        if(q.axis==='X')g.strokeRect(z,q.lo,d,w);else g.strokeRect(q.lo,z,w,d);
+      }
+      g.strokeStyle='#ff9a42';
+      for(const [a,b,w] of [[484,225,60],[605,593,64],[243,588,47]])g.strokeRect(a,b,w,14);
+      g.setLineDash([5,4]);g.strokeRect(416,648,180,184);g.restore();
+    };
+    img.src='data:image/png;base64,'+ds.image;
+  }
+}
+for(const c of document.querySelectorAll('canvas')){
+  c.onclick=e=>{const r=c.getBoundingClientRect(),[x,y,n]=current;point=[x+(e.clientX-r.left)*n/r.width,y+(e.clientY-r.top)*n/r.height];$('view').value='point';render()};
+}
+$('fold').onchange=sync;
+for(const id of ['view','step','left','right','lines'])$(id).onchange=render;
+$('reset').onclick=()=>{$('view').value='all';render()};sync();
+</script></html>

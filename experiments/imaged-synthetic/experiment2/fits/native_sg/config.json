@@ -1,0 +1,9 @@
+{
+  "start": "native",
+  "method": "sg",
+  "learning_rate": 15925248.0,
+  "eps": 0.0,
+  "steps": 1000,
+  "engine": "fast",
+  "scale": 1.0
+}

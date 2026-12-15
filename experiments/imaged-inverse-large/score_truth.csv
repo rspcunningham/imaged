@@ -1,0 +1,2 @@
+method,field_rmse,halo,planted,distinction,first_white,bar_intensity_rmse,camera_train,camera_reserved,plain_abs_peak,plain_edge_rmse,real_abs_peak,real_edge_rmse,fine_rmse,fine_passes,fine_strong,fine_margin,finest_rmse,finest_passes,finest_strong,finest_margin
+truth,0.0,0.0,0.1799999944351589,0.1799999944351589,1.000000043348833,0.0,0.0,0.0,4.334883318968252e-08,0.0,0.18000004558678118,0.0,0.0,12,12,1.0000000433455272,0.0,4,4,1.0000000433455272

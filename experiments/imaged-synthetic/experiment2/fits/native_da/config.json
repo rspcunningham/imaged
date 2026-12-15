@@ -1,0 +1,9 @@
+{
+  "start": "native",
+  "method": "da",
+  "learning_rate": 0.025,
+  "eps": 4e-08,
+  "steps": 1000,
+  "engine": "fast",
+  "scale": 1.0
+}

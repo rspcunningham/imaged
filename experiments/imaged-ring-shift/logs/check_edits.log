@@ -1,0 +1,27 @@
+pos+100 known 200
+pos+100 known max per-view prediction error 4.36312035390074e-07
+pos+100 known 1000
+pos+100 free 200
+pos+100 free max per-view prediction error 4.3243983327556634e-07
+pos+100 free 1000
+pos+000 fits 4 7.070727712221725e-07
+pos+000 known 200
+pos+000 known max per-view prediction error 4.6753993387937953e-07
+pos+000 known 1000
+pos+000 free 200
+pos+000 free max per-view prediction error 4.04160999778469e-07
+pos+000 free 1000
+pos-050 fits 4 6.595899366690361e-07
+pos-050 known 200
+pos-050 known max per-view prediction error 4.803497972716286e-07
+pos-050 known 1000
+pos-050 free 200
+pos-050 free max per-view prediction error 5.64823324111785e-07
+pos-050 free 1000
+pos+050 fits 4 1.077035332697207e-06
+pos+050 known 200
+pos+050 known max per-view prediction error 4.2149304135818966e-07
+pos+050 known 1000
+pos+050 free 200
+pos+050 free max per-view prediction error 4.775006345880684e-07
+pos+050 free 1000

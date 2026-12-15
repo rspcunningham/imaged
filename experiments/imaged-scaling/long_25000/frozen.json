@@ -1,0 +1,5 @@
+{
+  "model": "long",
+  "checkpoint": "m2048_40000_at25000.pt",
+  "sha256": "4ded6749bf15dca5ce5360459e3f01526e1a7770f3e0410e54068863ede337f1"
+}

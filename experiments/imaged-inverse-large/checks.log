@@ -1,0 +1,44 @@
+Mean RMSE from low precision storage 2.760874823692916e-05
+subset_short patch counts per scene 216 250.0 292
+large_short patch counts per scene 1 9.765625 22
+pilot_long patch counts per scene 1129 1250.0 1346
+large_long patch counts per scene 23 48.828125 75
+            rmse  interior   border
+method                             
+large10  0.06558   0.04316  0.12893
+large2   0.06747   0.04978  0.12220
+pilot    0.07073   0.05525  0.12088
+pilot10  0.06500   0.05144  0.10938
+method                 pilot   large2  pilot10  large10
+family                                                 
+curving_threads      0.07122  0.06706  0.06423  0.06390
+fine_lines           0.06895  0.06606  0.06172  0.06182
+isolated_shapes      0.06507  0.06445  0.05805  0.05982
+layered_shapes       0.07300  0.06897  0.06734  0.06792
+mixed_patterns       0.09214  0.08536  0.08790  0.08142
+repeated_stripes     0.08551  0.07905  0.08186  0.07491
+textured_forms       0.05648  0.05578  0.05147  0.05968
+varied_transmission  0.05345  0.05303  0.04746  0.05520
+overall              0.07073  0.06747  0.06500  0.06558
+Better than 80 at 2k and 10k, of 64 56 29
+               halo   planted  field_rmse  fine_rmse  finest_rmse  finest_passes  finest_margin  camera_reserved
+method                                                                                                          
+truth      0.000000  0.180000    0.000000   0.000000     0.000000              4       1.000000     0.000000e+00
+pilot      0.253227  0.434111    0.070127   0.384185     0.468967              1      -0.327965     6.731715e-05
+subset2    0.145081  0.311630    0.062007   0.278509     0.286169              4       0.820865     4.006853e-05
+large2     0.099532  0.301515    0.062888   0.285850     0.296090              4       0.800350     4.373078e-05
+pilot10    0.045843  0.191101    0.064093   0.416193     0.489428              3      -0.235765     4.590164e-05
+large10    0.057132  0.218595    0.059212   0.231784     0.252639              4       1.055623     3.862606e-05
+original   0.534750  0.638624    0.063969   0.461570     0.468282              4       1.702803     1.087399e-06
+smooth     0.187657  0.319679    0.043106   0.322062     0.340197              4       1.367077     1.465959e-08
+pilotgd    0.246670  0.407814    0.037537   0.323051     0.361491              4       1.322078     4.270784e-09
+pilot10gd  0.047038  0.175775    0.034665   0.373903     0.414604              4       1.220806     4.463073e-09
+large10gd  0.045276  0.201335    0.028982   0.234170     0.253661              4       1.138080     9.779773e-09
+         halo_min  halo_mean  halo_max  rim_mean  bar_rmse  gaps_of_64  strong_of_64  worst_margin
+method                                                                                            
+large10   0.04327    0.05412   0.05989   0.20535   0.26584          64            64       1.02340
+large2    0.09953    0.12760   0.15234   0.30293   0.30031          64            64       0.80035
+pilot     0.25323    0.27179   0.28780   0.43426   0.47789          16             0      -0.45263
+pilot10   0.04531    0.04720   0.05022   0.18793   0.49122          48            43      -0.26613
+subset2   0.14227    0.15175   0.16426   0.31049   0.27988          64            64       0.81823
+Passed all checks

@@ -1,0 +1,12 @@
+200 Centre LED white 0.29020, clipped above 1.3 1.442%, max ratio 2.311
+200 Original solver white 0.29913, clipped above 1.3 0.098%, max ratio 1.609
+200 Network alone white 0.26236, clipped above 1.3 0.891%, max ratio 2.314
+200 Network + GD white 0.24534, clipped above 1.3 7.542%, max ratio 4.076
+500 Centre LED white 0.29020, clipped above 1.3 1.442%, max ratio 2.311
+500 Original solver white 0.29421, clipped above 1.3 0.682%, max ratio 1.801
+500 Network alone white 0.26236, clipped above 1.3 0.891%, max ratio 2.314
+500 Network + GD white 0.22405, clipped above 1.3 12.880%, max ratio 4.463
+1000 Centre LED white 0.29020, clipped above 1.3 1.442%, max ratio 2.311
+1000 Original solver white 0.28836, clipped above 1.3 2.541%, max ratio 2.125
+1000 Network alone white 0.26236, clipped above 1.3 0.891%, max ratio 2.314
+1000 Network + GD white 0.20093, clipped above 1.3 17.050%, max ratio 4.977

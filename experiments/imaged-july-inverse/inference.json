@@ -1,0 +1,12 @@
+{
+  "sha256": "02c6c6b4af0d0904d9bdebc303b01b19e1d21d420456f2d1b02d4996d33db460",
+  "negative_fraction": 0.036100554912686725,
+  "negative_values": 175704,
+  "stack_sha256": "0a690e7255f6f636633921214612d68c9b1f758c519089a18501b7da3ec29635",
+  "crop_max_diff": 0.0,
+  "synthetic_max_diff": 0.0,
+  "output_min": 0.0,
+  "output_max": 0.7791770100593567,
+  "clipped_low": 0.014684560347576531,
+  "clipped_high": 0.0
+}

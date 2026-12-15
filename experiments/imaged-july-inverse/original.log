@@ -1,0 +1,17 @@
+original 0 loss 0.0020744 halo 0.2565 gain 1.000-1.000 elapsed 0.3
+original 1 loss 0.0013399 halo 0.2482 gain 0.905-1.105 elapsed 1.7
+original 2 loss 0.0010536 halo 0.2348 gain 0.820-1.220 elapsed 2.0
+original 5 loss 0.0010692 halo 0.1720 gain 0.618-1.643 elapsed 2.9
+original 10 loss 0.0007961 halo 0.0672 gain 0.411-2.583 elapsed 4.4
+original 20 loss 0.0006860 halo -0.0146 gain 0.212-3.307 elapsed 8.0
+original 50 loss 0.0005903 halo 0.1085 gain 0.087-5.027 elapsed 18.3
+original 100 loss 0.0005363 halo 0.2200 gain 0.063-3.537 elapsed 32.2
+original 200 loss 0.0005085 halo 0.3347 gain 0.077-3.846 elapsed 62.4
+original 300 loss 0.0005000 halo 0.3972 gain 0.085-4.386 elapsed 94.3
+original 400 loss 0.0004953 halo 0.4555 gain 0.086-4.611 elapsed 125.6
+original 500 loss 0.0004921 halo 0.5022 gain 0.084-4.738 elapsed 155.7
+original 600 loss 0.0004898 halo 0.5445 gain 0.076-4.834 elapsed 188.6
+original 700 loss 0.0004880 halo 0.5816 gain 0.071-4.915 elapsed 216.2
+original 800 loss 0.0004865 halo 0.6152 gain 0.067-4.985 elapsed 244.6
+original 900 loss 0.0004853 halo 0.6468 gain 0.064-5.046 elapsed 268.8
+original 1000 loss 0.0004843 halo 0.6771 gain 0.061-5.098 elapsed 290.9

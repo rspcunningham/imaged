@@ -1,0 +1,28 @@
+torch.Size([97, 132, 270]) torch.Size([1440, 1440])
+relative gradient errors [3.4028718687295623e-07, 4.4676013999378483e-07, 2.9665301326531335e-07, 1.936370921384878e-07]
+original 0 loss 0.0026755 gain 1.000-1.000 elapsed 2.7
+original 1 loss 0.0019645 gain 0.905-1.105 elapsed 3.7
+original 2 loss 0.0016015 gain 0.820-1.221 elapsed 4.0
+original 5 loss 0.0014474 gain 0.617-1.644 elapsed 5.4
+original 10 loss 0.0011878 gain 0.405-2.651 elapsed 7.4
+original 20 loss 0.0010052 gain 0.215-3.355 elapsed 11.3
+original 50 loss 0.0008268 gain 0.101-3.889 elapsed 22.5
+original 100 loss 0.0007670 gain 0.070-4.328 elapsed 39.3
+original 150 loss 0.0007371 gain 0.050-5.388 elapsed 57.3
+original 200 loss 0.0007159 gain 0.034-5.905 elapsed 76.1
+original 250 loss 0.0007036 gain 0.025-6.046 elapsed 95.9
+original 300 loss 0.0006958 gain 0.020-5.860 elapsed 112.4
+original 350 loss 0.0006900 gain 0.019-5.541 elapsed 129.5
+original 400 loss 0.0006854 gain 0.021-5.210 elapsed 144.9
+original 450 loss 0.0006816 gain 0.026-4.924 elapsed 161.9
+original 500 loss 0.0006783 gain 0.035-4.890 elapsed 178.5
+original 550 loss 0.0006756 gain 0.036-4.912 elapsed 196.4
+original 600 loss 0.0006731 gain 0.033-4.944 elapsed 212.7
+original 650 loss 0.0006710 gain 0.031-4.957 elapsed 229.7
+original 700 loss 0.0006690 gain 0.029-4.961 elapsed 247.4
+original 750 loss 0.0006673 gain 0.028-4.953 elapsed 264.1
+original 800 loss 0.0006657 gain 0.027-4.937 elapsed 281.1
+original 850 loss 0.0006643 gain 0.027-4.924 elapsed 297.9
+original 900 loss 0.0006630 gain 0.027-4.909 elapsed 314.4
+original 950 loss 0.0006618 gain 0.027-4.892 elapsed 332.6
+original 1000 loss 0.0006607 gain 0.027-4.876 elapsed 351.2

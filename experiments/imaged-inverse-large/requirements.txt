@@ -1,0 +1,6 @@
+torch>=2.6
+numpy>=2.0
+jaxtyping>=0.3
+tqdm>=4.65
+pandas>=2.2
+matplotlib>=3.9

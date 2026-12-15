@@ -1,0 +1,17 @@
+network_adam 0 loss 0.0014042 halo 0.2929 gain 1.000-1.000 elapsed 0.3
+network_adam 1 loss 0.0010066 halo 0.2797 gain 0.905-1.105 elapsed 1.7
+network_adam 2 loss 0.0009167 halo 0.2603 gain 0.821-1.220 elapsed 2.0
+network_adam 5 loss 0.0008441 halo 0.1854 gain 0.625-1.637 elapsed 2.9
+network_adam 10 loss 0.0007282 halo 0.0805 gain 0.426-2.592 elapsed 4.4
+network_adam 20 loss 0.0006329 halo -0.0024 gain 0.236-2.675 elapsed 8.0
+network_adam 50 loss 0.0005607 halo 0.1435 gain 0.117-2.640 elapsed 17.9
+network_adam 100 loss 0.0005237 halo 0.2618 gain 0.112-3.524 elapsed 32.6
+network_adam 200 loss 0.0005055 halo 0.3820 gain 0.147-4.613 elapsed 62.8
+network_adam 300 loss 0.0004985 halo 0.4579 gain 0.121-5.123 elapsed 94.6
+network_adam 400 loss 0.0004943 halo 0.5111 gain 0.106-5.398 elapsed 125.7
+network_adam 500 loss 0.0004915 halo 0.5534 gain 0.097-5.544 elapsed 155.2
+network_adam 600 loss 0.0004894 halo 0.5936 gain 0.090-5.646 elapsed 188.4
+network_adam 700 loss 0.0004878 halo 0.6291 gain 0.084-5.738 elapsed 216.9
+network_adam 800 loss 0.0004864 halo 0.6616 gain 0.080-5.832 elapsed 244.9
+network_adam 900 loss 0.0004853 halo 0.6928 gain 0.076-5.930 elapsed 269.0
+network_adam 1000 loss 0.0004844 halo 0.7221 gain 0.073-6.031 elapsed 291.1

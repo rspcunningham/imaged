@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changing ring 2 · Synthetic chart</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#132e43;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1260px;margin:0 auto;padding:2.6% 4%}h1{font-size:clamp(26px,3.5vw,40px);letter-spacing:-.04em;margin:0}p{margin:.5em 0 1.15em;color:#435e72}
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:13px 0 18px;border-top:solid 1px #cad9df}
+label{font-size:.84rem;color:#3e5b6c;font-weight:600;display:block}select{display:block;color:#153448;font:inherit;font-size:1rem;margin-top:6px;padding:9px;background:white;border:1px solid #b3c7d2;border-radius:5px}
+.range{flex:1;min-width:200px}input{display:block;accent-color:#087967;width:100%;margin:.7rem 0 .2rem}.marks{display:flex;justify-content:space-between;font-size:.73rem;color:#496077}
+output{font-weight:700;color:#067763}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.3%}article{background:white;border:solid 1px #d2e0e5;border-radius:9px;overflow:hidden}
+header{padding:10px 16px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px}h2{margin:0;font-size:1.1rem}
+img{width:100%;display:block}svg{display:block;width:100%;height:auto}small{color:#395469;font-size:.81rem}
+dl{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:1rem;gap:.8rem}dt{font-size:.82rem;color:#48657a}dd{font-variant-numeric:tabular-nums;font-size:1.18rem;font-weight:650;margin:0}
+.notes{padding-top:16px;font-size:.9rem}b{color:#112f45}
+@media(max-width:680px){main{padding:18px 12px}.controls{gap:12px}.range{min-width:100%;flex-basis:100%}h2{font-size:.9rem}header,dl{padding:6px}dl{grid-template-columns:1fr}dt,small{font-size:.75rem}dd{font-size:1rem}select{font-size:.85rem}.notes{font-size:.8rem}svg{min-height:100px}}
+</style>
+<main>
+<h1>Does the halo move with ring 2?</h1>
+<p>Same chart and dark-field captures in every fit. The slider changes the outer reach of bright-field illumination in cycles across the July field.</p>
+<div class="controls">
+<div class="range"><label for="position">Bright-field limit &nbsp; <output id="limit"></output></label><input id="position" type="range" min="0" max="4" value="2" step="1"><div class="marks" id="marks"></div></div>
+<label>Updates<select id="steps"><option value="200">200</option><option value="1000" selected>1,000</option></select></label>
+<label>Fourier edit<select id="edit"><option value="fitted">As fitted</option><option value="zero83">Remove 83+</option><option value="restore83">Restore true 83+</option></select></label>
+<label>Right panel<select id="compare"><option value="free">Learned gains</option><option value="truth">Ground truth</option></select></label>
+</div>
+<section id="plots"></section>
+<div class="notes">
+<p><b>Reading the profiles</b> &nbsp; The colored line averages 12 edge profiles on the three plain black squares. The gray step is ground truth. Overshoot averages each individual peak, so it can be higher than the peak of the mean curve. Images share a scale from 0 to 1.8 times the white-patch intensity.</p>
+<p><b>Reading the edits</b> &nbsp; Frequencies of 83 cycles and up lie beyond the nominal outer reach of 82.4. The edits modify the complex field after fitting. Restoring the true coefficients requires ground truth. The two deliberately bright rims in the top row are excluded from the edge score.</p>
+<p><b>Reading loss</b> &nbsp; Loss is square-root intensity MSE. The 32 withheld LEDs use the true gain and background. Learned gains can change the global brightness scale of the object, so compare held-out error within each gain setting. The bar error uses six group 9 rectangles. Ring 3 is absent.</p>
+</div>
+</main><script>
+const data=__DATA__;
+const node=id=>document.getElementById(id);
+node('marks').innerHTML=data.limits.map(v=>'<span>'+v.toFixed(1)+'</span>').join('');
+const line=(x,y,u,v,c,d='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" '+d+'/>';
+const label=(x,y,t)=>'<text x="'+x+'" y="'+y+'" font-size="13" fill="#456075" text-anchor="middle">'+t+'</text>';
+function profile(e,col){
+ const X=x=>46+(x+14)*9.85, Y=y=>152-y*76;
+ let a=[0,.5,1,1.5].map(y=>line(46,Y(y),490,Y(y),'#dbe5ea')+label(23,Y(y)+4,y)).join('');
+ a+=line(X(-.5),19,X(-.5),152,'#9fb2c2','stroke-dasharray="3 3"');
+ a+=[-10,0,10,20,30].map(x=>label(X(x),171,x)).join('')+label(270,195,'Object pixels from edge');
+ for(const [color,p] of [['#909eaa',data.truth.curve],[col,e.curve]]) a+='<polyline fill="none" stroke="'+color+'" stroke-width="2.8" points="'+p.map((v,i)=>X(i-14)+','+Y(v)).join(' ')+'"/>';
+ return '<svg viewBox="0 0 510 205" role="img" aria-label="Intensity profile across plain edges">'+a+'</svg>'
+}
+function panel(id,caption,color){
+ const d=data[id],truth=id==='truth';
+ const info=truth?[]:[['Group 9 RMSE',d.g9.toFixed(3)],['Whole chart RMSE',d.rmse.toFixed(3)],['Training loss × 10⁶',(d.train*1e6).toFixed(2)],['Held-out loss × 10⁶',(d.held*1e6).toFixed(2)]];
+ return '<article><header><h2 style="color:'+color+'">'+caption+'</h2><small>Overshoot <b>'+(100*d.rim).toFixed(1)+'%</b></small></header><img alt="'+caption+' on the synthetic chart" src="'+d.img+'">'+profile(d,color)+'<dl>'+info.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></article>';
+}
+function show(){
+ let index=+node('position').value,base=index+'-'+node('steps').value+'-',edit=node('edit').value;
+ node('limit').textContent=data.limits[index].toFixed(1)+(index===2?'  ·  Original angle':'');
+ node('plots').innerHTML=panel(base+'known-'+edit,'Known gains','#126392')+(node('compare').value==='truth'?panel('truth','Ground truth','#007665'):panel(base+'free-'+edit,'Learned gains','#bf4b23'));
+}
+for(const id of ['position','steps','edit','compare'])node(id).addEventListener('input',show);
+show();
+</script></html>

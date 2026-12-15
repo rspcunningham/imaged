@@ -1,0 +1,5 @@
+{
+  "model": "both",
+  "checkpoint": "m8192_40000_at10000.pt",
+  "sha256": "459e7d6d9adc1a65d206c1d6da82f0908b769a52e84049fe05312b4e7e5d50cd"
+}

@@ -1,0 +1,28 @@
+torch.Size([97, 132, 270]) torch.Size([1440, 1440])
+relative gradient errors [3.6366265021570143e-07, 6.567418608938169e-07, 3.7962814758429886e-07, 2.5005186898852116e-07]
+network_gd 0 loss 0.0019173 gain 1.000-1.000 elapsed 2.8
+network_gd 1 loss 0.0012698 gain 0.905-1.105 elapsed 3.8
+network_gd 2 loss 0.0011803 gain 0.823-1.221 elapsed 4.1
+network_gd 5 loss 0.0009934 gain 0.627-1.642 elapsed 5.5
+network_gd 10 loss 0.0009180 gain 0.426-2.551 elapsed 7.2
+network_gd 20 loss 0.0008446 gain 0.258-2.498 elapsed 11.0
+network_gd 50 loss 0.0007720 gain 0.187-3.280 elapsed 22.4
+network_gd 100 loss 0.0007218 gain 0.127-4.186 elapsed 38.4
+network_gd 150 loss 0.0006924 gain 0.069-4.569 elapsed 56.1
+network_gd 200 loss 0.0006781 gain 0.052-4.781 elapsed 74.6
+network_gd 250 loss 0.0006706 gain 0.043-4.945 elapsed 94.8
+network_gd 300 loss 0.0006654 gain 0.040-4.987 elapsed 111.6
+network_gd 350 loss 0.0006619 gain 0.039-5.028 elapsed 128.3
+network_gd 400 loss 0.0006592 gain 0.039-5.101 elapsed 143.8
+network_gd 450 loss 0.0006571 gain 0.041-5.143 elapsed 160.1
+network_gd 500 loss 0.0006553 gain 0.045-5.168 elapsed 176.8
+network_gd 550 loss 0.0006538 gain 0.048-5.184 elapsed 195.0
+network_gd 600 loss 0.0006524 gain 0.051-5.196 elapsed 211.4
+network_gd 650 loss 0.0006512 gain 0.053-5.207 elapsed 227.8
+network_gd 700 loss 0.0006501 gain 0.053-5.218 elapsed 244.8
+network_gd 750 loss 0.0006492 gain 0.052-5.228 elapsed 261.6
+network_gd 800 loss 0.0006483 gain 0.051-5.237 elapsed 278.4
+network_gd 850 loss 0.0006475 gain 0.050-5.247 elapsed 295.7
+network_gd 900 loss 0.0006469 gain 0.050-5.248 elapsed 311.8
+network_gd 950 loss 0.0006462 gain 0.049-5.250 elapsed 328.5
+network_gd 1000 loss 0.0006456 gain 0.048-5.261 elapsed 347.1

@@ -1,0 +1,10 @@
+{
+  "sha256": {
+    "cnn": "02c6c6b4af0d0904d9bdebc303b01b19e1d21d420456f2d1b02d4996d33db460",
+    "transformer": "0c1d8274a2c3808515953f87400b7d167c5c3e02df910e3bf4fbf9ab6f10329b"
+  },
+  "parameter_counts": {
+    "cnn": 115552,
+    "transformer": 113424
+  }
+}

@@ -1,0 +1,4 @@
+network_gd 1000 projected
+original 1000 projected
+original_gd 1000 projected
+network_adam 1000 projected

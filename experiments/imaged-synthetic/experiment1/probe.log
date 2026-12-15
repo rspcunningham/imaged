@@ -1,0 +1,21 @@
+50 A loss 4.5501e-05 descent x 1e9 [-0.263121 -0.249664 -1.193004] brighten 6 0
+50 B loss 6.4225e-05 descent x 1e9 [4.797525 4.996329 4.013725] brighten 12 12
+50 C loss 9.2691e-05 descent x 1e9 [-10.209928 -10.250236 -10.009098] brighten 0 0
+50 D loss 0 descent x 1e9 [-0. -0. -0.] brighten 0 0
+50 B_local loss 4.7736e-05 descent x 1e9 [4.836534 5.035482 4.058559] brighten 12 12
+50 C_local loss 1.1847e-05 descent x 1e9 [-10.227506 -10.270115 -10.045607] brighten 0 0
+Adam amplitude change at old peak 0.0005896425909466213 chain error 1.7824173e-07
+200 A loss 5.1482e-06 descent x 1e9 [-0.037915 -0.024544 -0.036282] brighten 7 3
+200 B loss 2.2368e-05 descent x 1e9 [3.986552 4.16979  4.172482] brighten 12 12
+200 C loss 2.7435e-05 descent x 1e9 [-6.967885 -7.060535 -7.041263] brighten 0 0
+200 D loss 0 descent x 1e9 [-0. -0. -0.] brighten 0 0
+200 B_local loss 7.1019e-06 descent x 1e9 [4.006085 4.188329 4.192134] brighten 12 12
+200 C_local loss 4.8639e-06 descent x 1e9 [-6.970273 -7.063628 -7.047435] brighten 0 0
+Adam amplitude change at old peak -1.126251838825367e-05 chain error 4.8330196e-07
+1000 A loss 9.9749e-07 descent x 1e9 [0.029988 0.029278 0.019258] brighten 9 10
+1000 B loss 1.331e-05 descent x 1e9 [3.823209 3.916591 3.677012] brighten 12 12
+1000 C loss 1.422e-05 descent x 1e9 [-5.035076 -5.100224 -4.74841 ] brighten 0 0
+1000 D loss 0 descent x 1e9 [-0. -0. -0.] brighten 0 0
+1000 B_local loss 2.0473e-06 descent x 1e9 [3.836477 3.929271 3.695545] brighten 12 12
+1000 C_local loss 1.7485e-06 descent x 1e9 [-5.042096 -5.107267 -4.760649] brighten 0 0
+Adam amplitude change at old peak 1.3569328520033095e-05 chain error 1.6644713e-06

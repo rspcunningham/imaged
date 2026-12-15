@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>July • Full resolution chart</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;color:#18344b;margin:0 auto;max-width:1720px;padding:24px min(3vw,48px);background:white}
+h1{font-size:clamp(22px,2vw,31px);line-height:1.18;margin:0;letter-spacing:-.03em}
+p{font-size:15px;line-height:1.5;color:#4d6377;margin:8px 0 14px}
+header,nav,label,.group,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.foot{justify-content:space-between}
+nav{margin:18px 0 22px;gap:14px 32px}
+label,.group{font-size:14px;font-weight:600;gap:6px}
+button,select{cursor:pointer;border:1px solid #cad5dd;color:#18344b;font:inherit;line-height:1.3;background:#fff;padding:6px 12px;border-radius:7px}
+button:hover,select:hover{background:#eaf3f7}
+button[aria-pressed=true]{background:#173d56;color:white;border-color:#173d56}
+main{display:grid;gap:1.2vw;grid-template-columns:repeat(4,minmax(0,1fr))}
+article{min-width:0}
+h2{font-size:clamp(16px,1.5vw,22px);margin:0 0 5px;letter-spacing:-.018em}
+article p{font-size:clamp(12px,1.1vw,15px);margin:0 0 10px}
+canvas{display:block;width:100%;aspect-ratio:240/325;cursor:zoom-in;background:#eaf3f7}
+small{display:block;font-size:13px;line-height:1.6;color:#4d6377}
+.scale{font-size:13px;color:#233e51;display:flex;gap:10px;align-items:center;margin:12px 0}
+#rule{display:inline-block;border-bottom:4px solid #233e51}
+.foot{margin:12px 0;gap:5px}
+@media(max-width:860px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}nav{margin:10px 0 18px;gap:10px}button,select{font-size:13px;padding:5px 8px}p{font-size:14px}article p{margin-bottom:5px}.foot{justify-content:start}}
+</style>
+</head>
+<body>
+<header><h1>July resolution chart</h1><small>28 July 2026 &nbsp;·&nbsp; Green illumination &nbsp;·&nbsp; Ring 3 excluded</small></header>
+<p>Choose a region or click anywhere on the chart to enlarge the same area in all four panels.</p>
+<nav aria-label="Compare reconstructions">
+<div class="group" id="steps">Updates &nbsp;<button data-step="200">200</button><button data-step="500">500</button><button data-step="1000">1,000</button></div>
+<div class="group" id="views"><button data-view="full">Full chart</button><button data-view="square">Square</button><button data-view="eight">Group 8</button><button data-view="nine">Group 9</button></div>
+<label>Display <select id="range"><option value="linear">Linear intensity</option><option value="sqrt">Highlight detail</option></select></label>
+</nav>
+<main>
+<article><h2>Centre LED</h2><p>Single exposure</p><canvas aria-label="Centre LED"></canvas></article>
+<article><h2 style="color:#b64620">Original solver</h2><p id="original"></p><canvas aria-label="Original solver"></canvas></article>
+<article><h2 style="color:#21659c">Network alone</h2><p>One pass, frozen weights</p><canvas aria-label="Network alone"></canvas></article>
+<article><h2 style="color:#00796d">Network + GD</h2><p id="refined"></p><canvas aria-label="Network with gradient descent"></canvas></article>
+</main>
+<div class="foot"><div class="scale"><span id="rule"></span><span id="length"></span></div><small id="limits"></small></div>
+<small>The camera panel shows the centre exposure after green demosaicing and dark subtraction. Each reconstruction uses the same 97 exposures. All four images use the same patch of clear glass as a white reference. The scale bar uses the nominal magnification.</small>
+<script>
+const $=id=>document.getElementById(id),panels=[...document.querySelectorAll("canvas")];
+const bytes=__DATA__;
+const arrays={}, rasters={};
+function intensity(k){
+  if(!arrays[k]){
+    const b=atob(bytes[k]), a=new Uint16Array(b.length/2);
+    for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(2*i)+256*b.charCodeAt(2*i+1);
+    arrays[k]=a;
+  }
+  return arrays[k];
+}
+function raster(k,mode){
+  const index=k+mode;
+  if(rasters[index])return rasters[index];
+  const a=intensity(k),c=document.createElement('canvas');
+  c.width=k==='raw'?240:960;c.height=k==='raw'?325:1300;
+  let ctx=c.getContext('2d'),buf=ctx.createImageData(c.width,c.height);
+  for(let i=0;i<a.length;i++){
+    let x=a[i]/8192;
+    const value=255*(mode==='linear'?x/1.3:Math.sqrt(x)/2.4);
+    buf.data[4*i]=buf.data[4*i+1]=buf.data[4*i+2]=value;
+    buf.data[4*i+3]=255;
+  }
+  ctx.putImageData(buf,0,0);
+  return rasters[index]=c;
+}
+let step=1000,view="full",local=[120,162.5,60],windowBox;
+const areas={full:[120,162.5,240],square:[57,58,115],eight:[81,236,131],nine:[108,201,62]};
+function scale(){
+  const um=windowBox[2]*1.12/2.7;
+  const size=um>=42?10:um>=17?5:2;
+  $("length").textContent=size+" µm";
+  $("rule").style.width=(panels[0].getBoundingClientRect().width*size/um)+"px";
+}
+function render(){
+  let mode=$('range').value;
+  let [cx,cy,w]=areas[view]||local;
+  let h=w*325/240,x=Math.max(0,Math.min(240-w,cx-w/2)),y=Math.max(0,Math.min(325-h,cy-h/2));
+  windowBox=[x,y,w,h];
+  for(const b of document.querySelectorAll('button[data-step]'))b.setAttribute('aria-pressed',String(step==b.dataset.step));
+  for(const b of document.querySelectorAll('button[data-view]'))b.setAttribute('aria-pressed',String(view===b.dataset.view));
+  $('original').textContent=step.toLocaleString('en-US')+' updates';
+  $('refined').textContent=step.toLocaleString('en-US')+' updates from network';
+  $('limits').textContent=mode==='linear'?'Linear intensity up to 1.3 times reference white. Brighter values appear white.':'Square root of intensity up to 2.4 times reference amplitude.';
+  const keys=['raw','original'+step,'net','gd'+step];
+  panels.forEach((c,i)=>{
+    const src=raster(keys[i],mode),r=src.width/240;
+    c.width=960;c.height=1300;
+    const g=c.getContext('2d');
+    g.imageSmoothingEnabled=true;
+    g.imageSmoothingQuality='low';
+    g.drawImage(src,r*x,r*y,r*w,r*h,0,0,c.width,c.height);
+  });
+  scale();
+}
+for(const b of document.querySelectorAll('button[data-step]'))b.onclick=()=>{step=+b.dataset.step;render()};
+for(const b of document.querySelectorAll('button[data-view]'))b.onclick=()=>{view=b.dataset.view;render()};
+$('range').onchange=render;
+for(const c of panels)c.onclick=e=>{
+  const a=c.getBoundingClientRect(),[x,y,w,h]=windowBox;
+  local=[x+(e.clientX-a.left)/a.width*w,y+(e.clientY-a.top)/a.height*h,Math.max(30,w/4)];
+  view='local';render();
+};
+window.addEventListener('resize',scale);
+render();
+</script>
+</body></html>

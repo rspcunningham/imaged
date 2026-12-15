@@ -1,0 +1,15 @@
+pos-100 fits 4 9.28663373089833e-07
+pos-100 known 200
+pos-100 known 1000
+pos-100 free 200
+pos-100 free 1000
+pos+100 fits 4 2.2728770652236108e-06
+Traceback (most recent call last):
+  File "/workspace/imaged-ring-shift/intervention.py", line 86, in <module>
+    for h in args.shifts:run(group(h),args.archived)
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/iil/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "/workspace/imaged-ring-shift/intervention.py", line 41, in run
+    from predict import Render
+ImportError: dynamic module does not define module export function (PyInit_predict)

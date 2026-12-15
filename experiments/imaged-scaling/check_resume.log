@@ -1,0 +1,6 @@
+Crop locations and order identical across scene bank sizes
+Unique scene counts for all conditions [(2048, 10000, 2048), (2048, 40000, 2048), (8192, 10000, 8192), (8192, 40000, 8192)]
+training m8192_40000 from step 0
+m8192_40000 1000 0.4330791879713302 0.24550820699914766 944
+training m8192_40000 from step 1000
+Optimizer round trip gives bit-identical updates

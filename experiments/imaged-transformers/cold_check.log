@@ -1,0 +1,3 @@
+chart direct estimate {'halo_percent': 6.94087595238253, 'planted_rim_percent': 21.988717887784937, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.22885089938014208, 'whole_amplitude_rmse': 0.04839969426393509}
+chart final sample {'halo_percent': 7.372359816156804, 'planted_rim_percent': 22.52649973363916, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.30703782780452665, 'whole_amplitude_rmse': 0.04855964705348015}
+Direct control check completed

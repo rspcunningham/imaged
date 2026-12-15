@@ -1,0 +1,49 @@
+# Refining the frozen inverse with two transformers
+
+The [comparison plan](design.md) fixes the final checkpoint, training distribution, time horizon and evaluation. The primary arms are the existing CNN and two refiners added to that same CNN. This comparison asks whether another eight learned corrections help, given the same initial estimate. It cannot isolate the effect of attention from the extra training or compute.
+
+## Data and supervision
+
+The CNN had been trained on the same 2,048 synthetic scenes for 10,000 updates. I verified the saved SHA-256 of every scene after regenerating its amplitude and phase. The eight training families include generic gratings. The USAF layout, both chart targets and all real exposures stayed out of weight updates. The previous chart work informed the simulation design and the illumination angles match the July rig. This is a transfer test to measurements, with fixed geometry.
+
+Both refiners see six random patches per scene in the same order, selected away from the image border. The 24 × 24 camera patches correspond to 96 × 96 object pixels. The central 64 × 64 pixels contribute to training error. I cached training examples in float16 and trained in float32. Each training run starts with identical random weights and uses a single sweep of 12,288 patches, 3,072 AdamW updates, batch size four, initial learning rate 0.00155 and cosine decay to 0.00006. The two training losses have different meanings. Only final predictions are compared on common metrics.
+
+## What the models receive
+
+Every model uses the same 97 green input exposures with the same ordering. Ring 3 and its dark frame are excluded. The original CNN predicts a 4× amplitude grid from the full camera stack. Each refiner has 54,384 trainable parameters in addition to the frozen 115,552-parameter CNN. It uses a two-head self-attention block in 6 × 6 camera-pixel windows, with convolutions connecting adjacent windows, a feed-forward block, residual connections, and a step embedding. Weights are reused across the eight passes. A token holds 16 adjacent amplitude samples.
+
+For each candidate image, the original forward model predicts the 97 captures. The loss is the mean squared difference after taking the square root of intensity plus 0.01, flooring negative square-root arguments at zero. The feedback is its gradient multiplied by the number of object pixels. Positive gradients favor reducing amplitude. The diagram [shows the negative gradient](../FPM-feedback.png) so that orange represents increasing amplitude. The camera residual is shown for one LED, using measured minus predicted square-root intensity. Those two signed maps use separate symmetric display limits.
+
+Both refiners receive a static encoding of all 97 normalized inputs, the initial amplitude, and both components of the initial complex derivative. Each pass also receives the current amplitude, its change from the CNN, the current real amplitude derivative and the step number. Phase is set to zero in the forward projections. The pupil is nominal, gains are one and backgrounds use the original simulator values of 0.030 on the inner illuminations, 0.004 on ring 4, 0.002 on ring 5, and 0.0013 on ring 6. These are fixed for both datasets. The prior joint solver estimated these quantities. This test does not attempt to fit the July instrument. Neither model outputs phase or uses true phase to reconstruct the image.
+
+## Training and inference differ in one physics approximation
+
+Training anchors the derivative at the exact whole-scene CNN estimate. For later steps the training gradient is that anchor plus the local derivative at the current patch minus the local derivative at the CNN patch. The local model uses periodic boundaries, continuous pupil shifts, and samples at the pixel centre. Gradients used as inputs are detached. The learned image updates themselves are differentiable across all eight iterations of the iterative transformer.
+
+On the first eight training scenes (48 crops), moving 40% toward the synthetic amplitude gave an aggregate 3.7% relative RMS difference from the exact whole-field derivative in the scored interior. Relative to the change in derivative, the difference was 14.2%. This is a spot check at one interpolation level. Evaluation on both datasets recomputes the exact original full-field derivative including finite pixel integration and fractional shifts on every pass.
+
+## Two training objectives
+
+- **Iterative transformer** starts at the CNN and learns an additive correction with scale 0.021. Training unrolls all eight passes. The amplitude MSE after each pass receives weight proportional to the pass number.
+- **Conditional cold diffusion** uses the actual CNN reconstruction as the most degraded endpoint. If c is the CNN, x is the true amplitude and t runs from 0 to 8, the degradation is c + (1 − t/8) times a Gaussian blur of (x − c) with standard deviation 0.56t object pixels. It replaces clean detail with the structured errors made by the CNN, with a faster loss of high frequencies. It is a deterministic, observation-conditioned variant of [cold diffusion](https://arxiv.org/abs/2208.09392). One uniformly sampled degradation level from 1 through 8 per training patch teaches the model to predict the clean amplitude as a residual with scale 0.08. During inference, the predicted clean image is degraded at the current and preceding levels and their difference is applied to the running image. No Gaussian noise or chart target is supplied during inference.
+
+The separate [first prediction control](../FPM-cold-control.png) takes the model's estimate of the entire clean image at t = 8 before the first reverse update. This exploratory check differs from step 1 on the slider, which shows the first partial reverse update. Neither control changes the primary endpoint.
+
+## Reading the scores
+
+Synthetic intensity is divided by 0.55² and displayed from 0 to 1.7. Image RMSE measures amplitude error over the entire 576 × 576 image. The interior removes a 24-pixel border. The false rim is the mean peak excess above reconstructed white in the first 14 pixels outside 12 plain edges, after averaging along each edge. Two other squares have a genuine 18% rim. A third is phase-only and should have uniform intensity. The finest-bar intensity RMSE averages the errors for two 9.3 triplets at their true locations. Four gaps pass if their centre averages exceed both neighboring dark bars. For a separate test I removed the middle bar in each orientation in turn and simulated the exposures again. The 16 other scenes use indices 50000–50015, two per training family. True phase is used only to simulate measurements and in a separate synthetic scoring column labelled oracle phase.
+
+The July comparison uses the same 360 × 360 field from the July 28 capture (sensor top 76, left 396). The displayed pattern spans columns 452–691 and rows 94–418. Each method uses mean intensity on the same glass patch (columns 504–548, rows 410–425) as white. The common linear scale is 0 to 1.3, with higher intensities clipped to white for display. A separate wide-range figure uses square-root intensity up to 2.4. Scores come from the unclipped floating-point outputs. July rim values use the same three edge strips as the earlier study, shifted solely by the crop origin. These three strips differ from the 12 synthetic edges. The single centre exposure is demosaiced and dark-subtracted. The 10 µm scale uses nominal magnification.
+
+July has no pixel-level ground truth. Modulation is the magnitude at the expected frequency, averaged over the two finest orientations. The first Fourier coefficient uses two periods and is scaled to the amplitude of a sinusoid. It ignores a pure phase offset. The bar files give two prior registrations without individual realignment. Their different gap counts show sensitivity to small location differences. Treat modulation as a contrast diagnostic. It is not a calibrated MTF.
+
+The 32 reserved July exposures never enter reconstruction. I projected each output with flat phase and nominal optics. For each reserved LED I fit a nonnegative gain and constant background using pixels outside the scoring rectangle and its 12-pixel guard. Square-root intensity MSE is measured over rows 156–331 and columns 51–306 relative to the fit crop. I separately report residual variance inside the two finest groups for the 27 reserved dark-field views. The wider evaluation region differs from the earlier small-crop experiment. Compare errors within this run only.
+
+## Reproduction
+
+Extract the archive, preserve the sibling folders and work from imaged-transformers. The archive contains the patch generator, weights, complete input stacks, tables, scripts and final figures. The large intermediate files and per-step fields can be regenerated. Use a new extraction because the commands write results in place. Linux CPU dependencies include Python, PyTorch, NumPy, jaxtyping, tqdm, pandas, SciPy and Matplotlib. The run used PyTorch 2.9.1 on Python 3.13 and a separate Python 3.12 analysis environment. IMAGED_PYTHON and ANALYSIS_PYTHON can point to the two interpreters. Training also needs g++, libfftw3f.so.3 and approximately 2.3 GB of temporary storage. Set IT_CACHE to a writable directory for the patch bank.
+
+- Run `bash run.sh` to replay frozen inference, scores and figures without updating any weights.
+- Run `bash run.sh --train` to rebuild the training scenes and retrain the two refiners before evaluation. The CNN stays frozen.
+- Run `bash run.sh --plot` after inference to regenerate metrics, figures and the interactive viewer.
+- The viewer displays the entire step sequence and synchronous zoom. The viewer quantizes amplitudes in increments of 0.01 relative to white for display only. The static charts use the floating-point estimates. The optional check `node test_viewer.js` exercises the controls using a mock canvas.

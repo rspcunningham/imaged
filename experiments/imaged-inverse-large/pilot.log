@@ -1,0 +1,5 @@
+truth halo 0.00% real 18.00% rmse 0.00000 finest 0.0000 gap 4/4 min +1.000
+original halo 53.47% real 63.86% rmse 0.06397 finest 0.4683 gap 4/4 min +1.703
+smooth halo 18.77% real 31.97% rmse 0.04311 finest 0.3402 gap 4/4 min +1.367
+pilot halo 25.32% real 43.41% rmse 0.07013 finest 0.4690 gap 1/4 min -0.328
+pilotgd halo 24.67% real 40.78% rmse 0.03754 finest 0.3615 gap 4/4 min +1.322

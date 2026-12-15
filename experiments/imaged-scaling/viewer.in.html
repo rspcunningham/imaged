@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer scaling and translation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1720px;background:white;color:#14334a;font:15px/1.48 system-ui,sans-serif;padding:clamp(16px,2.5vw,42px)}
+h1{font-size:clamp(22px,2.5vw,32px);line-height:1.16;letter-spacing:-.035em;margin:4px 0 8px}
+p{color:#496378;margin:6px 0 14px}nav,.bar,header,.group{display:flex;flex-wrap:wrap;gap:12px 25px;align-items:center}
+header{justify-content:space-between}small{font-size:13px;color:#4b6070}.group{gap:6px}
+nav{margin:14px 0 20px}button,select{background:#fff;color:#24455c;font:600 14px system-ui,sans-serif;padding:7px 13px;border:1px solid #c5d4df;border-radius:6px;cursor:pointer}
+button:hover{background:#e4f4f6}button[aria-pressed=true]{color:white;background:#133c58;border-color:#133c58}
+button:focus-visible,canvas:focus-visible{outline:3px solid #e68a2d}
+#box{margin-bottom:21px;padding:14px 18px;background:#f1f6f8;display:flex;gap:24px;align-items:center;border-radius:8px}
+#box[hidden],article[hidden],label[hidden],button[hidden]{display:none}
+#grid{display:grid;grid-template-columns:repeat(8,20px);gap:3px;flex:none}
+#grid button{padding:0;width:20px;height:18px;border-radius:3px;border:1px solid #aec7d5;background:#fff}
+#grid button[aria-pressed=true]{background:#057061;border-color:#057061}
+#grid button:hover{border-color:#ef873d}
+#grid p{margin:0}#position{font-size:17px}
+main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+h2{font-size:clamp(15px,1.45vw,22px);letter-spacing:-.02em;margin:0}
+article p{font-size:clamp(11px,1vw,15px);margin:3px 0 11px}
+canvas{display:block;width:100%;cursor:zoom-in}
+body.detail canvas{cursor:default;image-rendering:pixelated}
+output{font-size:15px;color:#213b52;font-weight:600;display:block;margin-top:9px}
+footer{border-top:1px solid #dce5ea;margin:22px 0 6px;padding-top:12px;color:#405e72;font-size:14px}
+@media(max-width:900px){main{grid-template-columns:repeat(2,minmax(0,1fr))}#box{flex-wrap:wrap}nav{gap:10px}header small{display:none}}
+</style></head>
+<body>
+<header><h1>Scaling a one-pass transformer</h1><small>97 LED exposures &nbsp; · &nbsp; Ring 3 excluded &nbsp; · &nbsp; Frozen weights</small></header>
+<p id="intro"></p>
+<nav>
+<div class="group"><button data-s="july">July</button><button data-s="syn">Synthetic</button></div>
+<div class="group"><button data-v="full">Full chart</button><button data-v="bars">Finest bars</button><button data-v="edge">Square edge</button><button data-v="shift">Test 64 shifts</button></div>
+<label id="display">Display &nbsp;<select id="mode"><option value="lin">Linear intensity</option><option value="hi">Highlight detail</option></select></label>
+</nav>
+<div id="box" hidden><div id="grid" aria-label="Select horizontal and vertical input shifts"></div><div><strong id="position"></strong>
+<p>Choose any square or use the arrow keys. Each crop has been shifted back into place after reconstruction.</p>
+<div class="group"><button id="reset">Original position</button><button id="right">Right 1 pixel</button><button id="down">Down 1 pixel</button><button id="two">Right 2 pixels</button></div></div></div>
+<main>
+<article id="ref"><h2 id="reference"></h2><p id="reftext"></p><canvas aria-label="Reference image"></canvas><output></output></article>
+<article id="base"><h2 style="color:#4C6277">Baseline</h2><p>2,048 scenes · 10,000 updates</p><canvas aria-label="Baseline"></canvas><output></output></article>
+<article id="long"><h2 style="color:#0A67AD">More updates</h2><p>2,048 scenes · 40,000 updates</p><canvas aria-label="More updates"></canvas><output></output></article>
+<article id="more"><h2 style="color:#AD5618">More scenes</h2><p>8,192 scenes · 10,000 updates</p><canvas aria-label="More scenes"></canvas><output></output></article>
+<article id="both"><h2 style="color:#00705A">Both</h2><p>8,192 scenes · 40,000 updates</p><canvas aria-label="Both"></canvas><output></output></article>
+<article id="cnn" hidden><h2 style="color:#6B508C">CNN control</h2><p>2,048 scenes · 10,000 updates</p><canvas aria-label="CNN"></canvas><output></output></article>
+</main>
+<footer id="note"></footer>
+<script>
+const src=__DATA__;
+const $=id=>document.getElementById(id);
+let s='july',v='full',pos=0,local,box;
+const regs={july:{full:[120,162.5,240],bars:[108,213,39],edge:[58,85,105]},syn:{full:[72,72,144],bars:[119,102,54],edge:[18,18,35]}};
+function draw(a,t,grid){
+ const r=grid?t.grid:t.full;
+ if(!r.raw)r.raw=atob(r.b);
+ const idx=grid?pos:0;
+ const w=r.w,h=r.h;
+ const raw=r.raw;
+ if(raw.length!==(grid?64:1)*w*h*2)throw Error('Wrong dimensions');
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const g=c.getContext('2d'),pixels=g.createImageData(w,h);
+ const wide=$('mode').value==='hi',limit=grid||s==='syn'?1.7:1.3;
+ for(let i=0;i<w*h;i++){
+  let k=(i+idx*w*h)*2,z=(raw.charCodeAt(k)+256*raw.charCodeAt(k+1))/8192;
+  pixels.data[4*i]=pixels.data[4*i+1]=pixels.data[4*i+2]=255*(wide?Math.sqrt(z)/2.4:z/limit);
+  pixels.data[4*i+3]=255;
+ }
+ g.putImageData(pixels,0,0);
+ const cv=a.querySelector('canvas');
+ if(grid){
+  cv.width=w;cv.height=h;cv.getContext('2d').drawImage(c,0,0);
+  a.querySelector('output').textContent=(s==='july'?'Strength ':'Error ')+t.value[idx].toFixed(3)+' · Δ '+(100*t.change[idx]).toFixed(1)+'%';
+ }else{
+  const scale=w/(s==='july'?240:144);
+  cv.width=s==='july'?960:576;cv.height=s==='july'?1300:576;
+  cv.getContext('2d').drawImage(c,...box.map(u=>u*scale),0,0,cv.width,cv.height);
+  a.querySelector('output').textContent='';
+ }
+}
+const cells=[];
+for(let i=0;i<64;i++){
+ const b=document.createElement('button');b.title='Right '+i%8+' · Down '+Math.floor(i/8);
+ b.setAttribute('aria-label',b.title);b.onclick=()=>choose(i);
+ $('grid').appendChild(b);cells.push(b);
+}
+function render(){
+ const grid=v==='shift',jul=s==='july';
+ document.body.className=grid?'detail':'';
+ $('box').hidden=!grid;$('ref').hidden=grid;$('cnn').hidden=!grid;
+ $('reference').textContent=jul?'Centre LED':'Ground truth';
+ $('reftext').textContent=jul?'Single exposure':'Known object intensity';
+ $('intro').textContent=grid?'A stable model gives the same bars after undoing the input shift. Compare the four transformers with the CNN.':'Choose a view or click a panel to enlarge the same region across all four runs.';
+ $('position').textContent='Right '+pos%8+' px   ·   Down '+Math.floor(pos/8)+' px';
+ const w=jul?240:144,h=jul?325:144;
+ if(!grid){
+  const [cx,cy,z]=regs[s][v]||local,hh=z*h/w;
+  box=[Math.max(0,Math.min(w-z,cx-z/2)),Math.max(0,Math.min(h-hh,cy-hh/2)),z,hh];
+ }
+ for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',String(b.dataset.s===s));
+ for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',String(b.dataset.v===v));
+ cells.forEach((b,i)=>b.setAttribute('aria-pressed',String(pos===i)));
+ for(const k of ['ref','base','long','more','both','cnn'])if(!$(k).hidden)draw($(k),src[s][k],grid);
+ let note=grid?(jul?'Values measure stripe strength at the expected spacing. Higher values alone do not establish greater accuracy.':'Values show intensity RMSE over the two finest patterns against the true object. Lower is better.'):(jul?'The centre exposure is dark corrected. All panels use the same clear reference region.':'The synthetic chart includes two genuine bright rims on the first row. The third square in the second row changes only phase.');
+ if(grid)note+=' Δ is the RMS change in the finest bars from the original position, as a percentage of clear white.';
+ $('note').textContent=note+($('mode').value==='hi'?' The display uses square root intensity up to 2.4 times reference amplitude.':' The display is linear up to '+(grid||!jul?'1.7':'1.3')+' times white.');
+}
+function choose(i){pos=i;render()}
+for(const b of document.querySelectorAll('[data-s]'))b.onclick=()=>{s=b.dataset.s;if(v==='local')v='full';render()};
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{v=b.dataset.v;render()};
+$('mode').onchange=render;
+$('reset').onclick=()=>choose(0);$('right').onclick=()=>choose(1);$('two').onclick=()=>choose(2);$('down').onclick=()=>choose(8);
+document.addEventListener('keydown',e=>{
+ if(v!=='shift'||e.target.tagName==='SELECT'||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ const dx=(e.key==='ArrowRight')-(e.key==='ArrowLeft'),dy=(e.key==='ArrowDown')-(e.key==='ArrowUp');
+ choose((pos%8+dx+8)%8+8*((Math.floor(pos/8)+dy+8)%8));
+});
+for(const c of document.querySelectorAll('canvas'))c.onclick=e=>{
+ if(v==='shift')return;
+ const b=c.getBoundingClientRect(),[x,y,w,h]=box;
+ local=[x+w*(e.clientX-b.left)/b.width,y+h*(e.clientY-b.top)/b.height,Math.max(16,w/4)];v='local';render()
+};
+render();
+</script></body></html>

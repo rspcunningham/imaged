@@ -1,0 +1,82 @@
+[
+  {
+    "case": "SN_0_1000_bands",
+    "relative_loss": 1.2635568902297223e-07,
+    "scale_null": 4.842529100246007e-14,
+    "phase_null": 1.634939725497721e-14,
+    "complement_error": 8.488747326060283e-08,
+    "direct_check": 5.421257469606644e-07
+  },
+  {
+    "case": "SN_0_1000_lite",
+    "relative_loss": 1.4945753568085252e-07
+  },
+  {
+    "case": "SN_0_200_bands",
+    "relative_loss": 1.2492588874479793e-07,
+    "scale_null": 4.651483127831306e-14,
+    "phase_null": 1.573370888963707e-14,
+    "complement_error": 1.749200060271056e-07,
+    "direct_check": 5.393724791247223e-07
+  },
+  {
+    "case": "SN_1_1000_bands",
+    "relative_loss": 3.61653582636734e-08,
+    "scale_null": 5.539352705543526e-14,
+    "phase_null": 1.7036471279580828e-14,
+    "complement_error": 2.8685457015819692e-08,
+    "direct_check": 6.315704581538739e-07
+  },
+  {
+    "case": "SN_1_1000_lite",
+    "relative_loss": 2.063977544430884e-08
+  },
+  {
+    "case": "SN_1_200_bands",
+    "relative_loss": 2.043698899001356e-08,
+    "scale_null": 5.935434325878563e-14,
+    "phase_null": 1.658879030698256e-14,
+    "complement_error": 3.385976916179397e-07,
+    "direct_check": 5.516079113476735e-07
+  },
+  {
+    "case": "SN_2_1000_bands",
+    "relative_loss": 1.1337863536908799e-08,
+    "scale_null": 4.812923450667746e-14,
+    "phase_null": 1.6987594173380633e-14,
+    "complement_error": 1.8131190011839227e-08,
+    "direct_check": 4.947848424308177e-07
+  },
+  {
+    "case": "SN_2_1000_lite",
+    "relative_loss": 3.1697676483588566e-08
+  },
+  {
+    "case": "SN_2_200_bands",
+    "relative_loss": 1.0798271832257456e-07,
+    "scale_null": 4.951577256619218e-14,
+    "phase_null": 1.5357963397355657e-14,
+    "complement_error": 8.103952445719913e-08,
+    "direct_check": 5.234761601968785e-07
+  },
+  {
+    "case": "SN_3_1000_bands",
+    "relative_loss": 5.0205004153980326e-08,
+    "scale_null": 5.139880419288766e-14,
+    "phase_null": 1.970375586628924e-14,
+    "complement_error": 2.3305140849753115e-08,
+    "direct_check": 5.438432708615437e-07
+  },
+  {
+    "case": "SN_3_1000_lite",
+    "relative_loss": 1.7294685128455e-08
+  },
+  {
+    "case": "SN_3_200_bands",
+    "relative_loss": 8.411330520985416e-09,
+    "scale_null": 4.6066695908616114e-14,
+    "phase_null": 1.5525883606404103e-14,
+    "complement_error": 3.521323016385628e-07,
+    "direct_check": 5.397829454523162e-07
+  }
+]

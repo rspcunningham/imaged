@@ -1,0 +1,10 @@
+{
+  "shoulder_response": 0.9336121082305908,
+  "peak_18_percent_true": 0.1799999944351589,
+  "rmse_within_shoulders": 0.03364287689328194,
+  "rmse_if_missing": 0.023739170283079147,
+  "p16_response": 0.058421727269887924,
+  "p16_change_ratio": 0.2153828740119934,
+  "p4_response": 1.4148422877724443e-08,
+  "p4_change_ratio": 7.840723992558196e-05
+}

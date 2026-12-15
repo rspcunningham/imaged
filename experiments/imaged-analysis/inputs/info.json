@@ -1,0 +1,2123 @@
+{
+  "study_id": "8aee1270-700c-48fd-aaef-add17b1d0158",
+  "created_at": "2026-07-28T12:20:52.510000",
+  "magnification": 2.7,
+  "numerical_aperture": 0.15,
+  "sensor_pixel_size": 1.12e-06,
+  "bayer_format": "BGGR",
+  "capture_dimensions": {
+    "width": 1232,
+    "height": 1232
+  },
+  "captures": [
+    {
+      "filename": "darkG-00.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:01.151000",
+      "led_positions": []
+    },
+    {
+      "filename": "imG-00-00.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:01.677000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "darkG-01.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:01.945000",
+      "led_positions": []
+    },
+    {
+      "filename": "imG-01-00.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:02.461000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": -0.003,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-01-01.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:03.081000",
+      "led_positions": [
+        {
+          "x": -0.002121,
+          "y": -0.002121,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-01-02.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:03.693000",
+      "led_positions": [
+        {
+          "x": -0.003,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-01-03.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:04.317000",
+      "led_positions": [
+        {
+          "x": -0.002121,
+          "y": 0.002121,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-01-04.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:04.931000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": 0.003,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-01-05.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:05.543000",
+      "led_positions": [
+        {
+          "x": 0.002121,
+          "y": 0.002121,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-01-06.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:06.129000",
+      "led_positions": [
+        {
+          "x": 0.003,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-01-07.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:06.722000",
+      "led_positions": [
+        {
+          "x": 0.002121,
+          "y": -0.002121,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "darkG-02.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:07.008000",
+      "led_positions": []
+    },
+    {
+      "filename": "imG-02-00.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:07.527000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": -0.006,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-01.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:08.137000",
+      "led_positions": [
+        {
+          "x": -0.003,
+          "y": -0.005196,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-02.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:08.753000",
+      "led_positions": [
+        {
+          "x": -0.005196,
+          "y": -0.003,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-03.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:09.367000",
+      "led_positions": [
+        {
+          "x": -0.006,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-04.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:09.980000",
+      "led_positions": [
+        {
+          "x": -0.005196,
+          "y": 0.003,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-05.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:10.592000",
+      "led_positions": [
+        {
+          "x": -0.003,
+          "y": 0.005196,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-06.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:11.205000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": 0.006,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-07.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:11.818000",
+      "led_positions": [
+        {
+          "x": 0.003,
+          "y": 0.005196,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-08.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:12.435000",
+      "led_positions": [
+        {
+          "x": 0.005196,
+          "y": 0.003,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-09.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:13.047000",
+      "led_positions": [
+        {
+          "x": 0.006,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-10.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:13.662000",
+      "led_positions": [
+        {
+          "x": 0.005196,
+          "y": -0.003,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-02-11.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:14.273000",
+      "led_positions": [
+        {
+          "x": 0.003,
+          "y": -0.005196,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "darkG-03.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:14.554000",
+      "led_positions": []
+    },
+    {
+      "filename": "imG-03-00.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:15.077000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": -0.0095,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-01.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:15.687000",
+      "led_positions": [
+        {
+          "x": -0.0036349999999999998,
+          "y": -0.008777,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-02.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:16.312000",
+      "led_positions": [
+        {
+          "x": -0.006718,
+          "y": -0.006718,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-03.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:16.915000",
+      "led_positions": [
+        {
+          "x": -0.008777,
+          "y": -0.0036349999999999998,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-04.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:17.529000",
+      "led_positions": [
+        {
+          "x": -0.0095,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-05.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:18.140000",
+      "led_positions": [
+        {
+          "x": -0.008777,
+          "y": 0.0036349999999999998,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-06.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:18.753000",
+      "led_positions": [
+        {
+          "x": -0.006718,
+          "y": 0.006718,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-07.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:19.369000",
+      "led_positions": [
+        {
+          "x": -0.0036349999999999998,
+          "y": 0.008777,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-08.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:19.989000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": 0.0095,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-09.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:20.596000",
+      "led_positions": [
+        {
+          "x": 0.0036349999999999998,
+          "y": 0.008777,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-10.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:21.209000",
+      "led_positions": [
+        {
+          "x": 0.006718,
+          "y": 0.006718,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-11.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:21.821000",
+      "led_positions": [
+        {
+          "x": 0.008777,
+          "y": 0.0036349999999999998,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-12.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:22.436000",
+      "led_positions": [
+        {
+          "x": 0.0095,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-13.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:23.050000",
+      "led_positions": [
+        {
+          "x": 0.008777,
+          "y": -0.0036349999999999998,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-14.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:23.663000",
+      "led_positions": [
+        {
+          "x": 0.006718,
+          "y": -0.006718,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-03-15.npy",
+      "channel": "G",
+      "exposure": 0.012,
+      "captured_at": "2026-07-28T12:21:24.279000",
+      "led_positions": [
+        {
+          "x": 0.0036349999999999998,
+          "y": -0.008777,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "darkG-04.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:24.560000",
+      "led_positions": []
+    },
+    {
+      "filename": "imG-04-00.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:25.080000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": -0.013000000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-01.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:25.691000",
+      "led_positions": [
+        {
+          "x": -0.0033650000000000004,
+          "y": -0.012557,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-02.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:26.304000",
+      "led_positions": [
+        {
+          "x": -0.006500000000000001,
+          "y": -0.011257999999999999,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-03.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:26.921000",
+      "led_positions": [
+        {
+          "x": -0.009192,
+          "y": -0.009192,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-04.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:27.536000",
+      "led_positions": [
+        {
+          "x": -0.011257999999999999,
+          "y": -0.006500000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-05.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:28.147000",
+      "led_positions": [
+        {
+          "x": -0.012557,
+          "y": -0.0033650000000000004,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-06.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:28.756000",
+      "led_positions": [
+        {
+          "x": -0.013000000000000001,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-07.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:29.371000",
+      "led_positions": [
+        {
+          "x": -0.012557,
+          "y": 0.0033650000000000004,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-08.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:29.986000",
+      "led_positions": [
+        {
+          "x": -0.011257999999999999,
+          "y": 0.006500000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-09.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:30.599000",
+      "led_positions": [
+        {
+          "x": -0.009192,
+          "y": 0.009192,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-10.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:31.216000",
+      "led_positions": [
+        {
+          "x": -0.006500000000000001,
+          "y": 0.011257999999999999,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-11.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:31.824000",
+      "led_positions": [
+        {
+          "x": -0.0033650000000000004,
+          "y": 0.012557,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-12.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:32.441000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": 0.013000000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-13.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:33.052000",
+      "led_positions": [
+        {
+          "x": 0.0033650000000000004,
+          "y": 0.012557,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-14.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:33.665000",
+      "led_positions": [
+        {
+          "x": 0.006500000000000001,
+          "y": 0.011257999999999999,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-15.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:34.279000",
+      "led_positions": [
+        {
+          "x": 0.009192,
+          "y": 0.009192,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-16.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:34.892000",
+      "led_positions": [
+        {
+          "x": 0.011257999999999999,
+          "y": 0.006500000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-17.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:35.504000",
+      "led_positions": [
+        {
+          "x": 0.012557,
+          "y": 0.0033650000000000004,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-18.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:36.122000",
+      "led_positions": [
+        {
+          "x": 0.013000000000000001,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-19.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:36.737000",
+      "led_positions": [
+        {
+          "x": 0.012557,
+          "y": -0.0033650000000000004,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-20.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:37.352000",
+      "led_positions": [
+        {
+          "x": 0.011257999999999999,
+          "y": -0.006500000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-21.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:37.960000",
+      "led_positions": [
+        {
+          "x": 0.009192,
+          "y": -0.009192,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-22.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:38.572000",
+      "led_positions": [
+        {
+          "x": 0.006500000000000001,
+          "y": -0.011257999999999999,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-04-23.npy",
+      "channel": "G",
+      "exposure": 0.024,
+      "captured_at": "2026-07-28T12:21:39.186000",
+      "led_positions": [
+        {
+          "x": 0.0033650000000000004,
+          "y": -0.012557,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "darkG-05.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:39.517000",
+      "led_positions": []
+    },
+    {
+      "filename": "imG-05-00.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:40.035000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": -0.0165,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-01.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:40.649000",
+      "led_positions": [
+        {
+          "x": -0.0028650000000000004,
+          "y": -0.016249,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-02.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:41.264000",
+      "led_positions": [
+        {
+          "x": -0.005643,
+          "y": -0.015505000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-03.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:41.878000",
+      "led_positions": [
+        {
+          "x": -0.00825,
+          "y": -0.014289,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-04.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:42.487000",
+      "led_positions": [
+        {
+          "x": -0.010606,
+          "y": -0.01264,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-05.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:43.109000",
+      "led_positions": [
+        {
+          "x": -0.01264,
+          "y": -0.010606,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-06.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:43.716000",
+      "led_positions": [
+        {
+          "x": -0.014289,
+          "y": -0.00825,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-07.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:44.329000",
+      "led_positions": [
+        {
+          "x": -0.015505000000000001,
+          "y": -0.005643,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-08.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:44.944000",
+      "led_positions": [
+        {
+          "x": -0.016249,
+          "y": -0.0028650000000000004,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-09.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:45.555000",
+      "led_positions": [
+        {
+          "x": -0.0165,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-10.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:46.170000",
+      "led_positions": [
+        {
+          "x": -0.016249,
+          "y": 0.0028650000000000004,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-11.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:46.785000",
+      "led_positions": [
+        {
+          "x": -0.015505000000000001,
+          "y": 0.005643,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-12.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:47.397000",
+      "led_positions": [
+        {
+          "x": -0.014289,
+          "y": 0.00825,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-13.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:48.011000",
+      "led_positions": [
+        {
+          "x": -0.01264,
+          "y": 0.010606,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-14.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:48.622000",
+      "led_positions": [
+        {
+          "x": -0.010606,
+          "y": 0.01264,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-15.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:49.234000",
+      "led_positions": [
+        {
+          "x": -0.00825,
+          "y": 0.014289,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-16.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:49.852000",
+      "led_positions": [
+        {
+          "x": -0.005643,
+          "y": 0.015505000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-17.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:50.468000",
+      "led_positions": [
+        {
+          "x": -0.0028650000000000004,
+          "y": 0.016249,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-18.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:51.076000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": 0.0165,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-19.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:51.689000",
+      "led_positions": [
+        {
+          "x": 0.0028650000000000004,
+          "y": 0.016249,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-20.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:52.303000",
+      "led_positions": [
+        {
+          "x": 0.005643,
+          "y": 0.015505000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-21.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:52.917000",
+      "led_positions": [
+        {
+          "x": 0.00825,
+          "y": 0.014289,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-22.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:53.534000",
+      "led_positions": [
+        {
+          "x": 0.010606,
+          "y": 0.01264,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-23.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:54.145000",
+      "led_positions": [
+        {
+          "x": 0.01264,
+          "y": 0.010606,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-24.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:54.755000",
+      "led_positions": [
+        {
+          "x": 0.014289,
+          "y": 0.00825,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-25.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:55.369000",
+      "led_positions": [
+        {
+          "x": 0.015505000000000001,
+          "y": 0.005643,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-26.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:55.983000",
+      "led_positions": [
+        {
+          "x": 0.016249,
+          "y": 0.0028650000000000004,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-27.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:56.598000",
+      "led_positions": [
+        {
+          "x": 0.0165,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-28.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:57.211000",
+      "led_positions": [
+        {
+          "x": 0.016249,
+          "y": -0.0028650000000000004,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-29.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:57.822000",
+      "led_positions": [
+        {
+          "x": 0.015505000000000001,
+          "y": -0.005643,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-30.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:58.436000",
+      "led_positions": [
+        {
+          "x": 0.014289,
+          "y": -0.00825,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-31.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:59.052000",
+      "led_positions": [
+        {
+          "x": 0.01264,
+          "y": -0.010606,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-32.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:21:59.664000",
+      "led_positions": [
+        {
+          "x": 0.010606,
+          "y": -0.01264,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-33.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:22:00.277000",
+      "led_positions": [
+        {
+          "x": 0.00825,
+          "y": -0.014289,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-34.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:22:00.890000",
+      "led_positions": [
+        {
+          "x": 0.005643,
+          "y": -0.015505000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-05-35.npy",
+      "channel": "G",
+      "exposure": 0.03,
+      "captured_at": "2026-07-28T12:22:01.505000",
+      "led_positions": [
+        {
+          "x": 0.0028650000000000004,
+          "y": -0.016249,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "darkG-06.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:01.836000",
+      "led_positions": []
+    },
+    {
+      "filename": "imG-06-00.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:02.387000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": -0.020800000000000003,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-01.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:03.046000",
+      "led_positions": [
+        {
+          "x": -0.002715,
+          "y": -0.020622,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-02.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:03.709000",
+      "led_positions": [
+        {
+          "x": -0.005383,
+          "y": -0.020091,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-03.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:04.368000",
+      "led_positions": [
+        {
+          "x": -0.00796,
+          "y": -0.019216999999999998,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-04.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:05.026000",
+      "led_positions": [
+        {
+          "x": -0.010400000000000001,
+          "y": -0.018013,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-05.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:05.685000",
+      "led_positions": [
+        {
+          "x": -0.012662000000000001,
+          "y": -0.016502,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-06.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:06.348000",
+      "led_positions": [
+        {
+          "x": -0.014708,
+          "y": -0.014708,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-07.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:07.010000",
+      "led_positions": [
+        {
+          "x": -0.016502,
+          "y": -0.012662000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-08.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:07.672000",
+      "led_positions": [
+        {
+          "x": -0.018013,
+          "y": -0.010400000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-09.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:08.333000",
+      "led_positions": [
+        {
+          "x": -0.019216999999999998,
+          "y": -0.00796,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-10.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:08.991000",
+      "led_positions": [
+        {
+          "x": -0.020091,
+          "y": -0.005383,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-11.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:09.673000",
+      "led_positions": [
+        {
+          "x": -0.020622,
+          "y": -0.002715,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-12.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:10.314000",
+      "led_positions": [
+        {
+          "x": -0.020800000000000003,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-13.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:10.974000",
+      "led_positions": [
+        {
+          "x": -0.020622,
+          "y": 0.002715,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-14.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:11.633000",
+      "led_positions": [
+        {
+          "x": -0.020091,
+          "y": 0.005383,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-15.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:12.299000",
+      "led_positions": [
+        {
+          "x": -0.019216999999999998,
+          "y": 0.00796,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-16.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:12.955000",
+      "led_positions": [
+        {
+          "x": -0.018013,
+          "y": 0.010400000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-17.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:13.617000",
+      "led_positions": [
+        {
+          "x": -0.016502,
+          "y": 0.012662000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-18.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:14.279000",
+      "led_positions": [
+        {
+          "x": -0.014708,
+          "y": 0.014708,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-19.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:14.938000",
+      "led_positions": [
+        {
+          "x": -0.012662000000000001,
+          "y": 0.016502,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-20.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:15.601000",
+      "led_positions": [
+        {
+          "x": -0.010400000000000001,
+          "y": 0.018013,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-21.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:16.260000",
+      "led_positions": [
+        {
+          "x": -0.00796,
+          "y": 0.019216999999999998,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-22.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:16.921000",
+      "led_positions": [
+        {
+          "x": -0.005383,
+          "y": 0.020091,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-23.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:17.585000",
+      "led_positions": [
+        {
+          "x": -0.002715,
+          "y": 0.020622,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-24.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:18.242000",
+      "led_positions": [
+        {
+          "x": 0.0,
+          "y": 0.020800000000000003,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-25.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:18.903000",
+      "led_positions": [
+        {
+          "x": 0.002715,
+          "y": 0.020622,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-26.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:19.569000",
+      "led_positions": [
+        {
+          "x": 0.005383,
+          "y": 0.020091,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-27.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:20.795000",
+      "led_positions": [
+        {
+          "x": 0.00796,
+          "y": 0.019216999999999998,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-28.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:21.487000",
+      "led_positions": [
+        {
+          "x": 0.010400000000000001,
+          "y": 0.018013,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-29.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:22.148000",
+      "led_positions": [
+        {
+          "x": 0.012662000000000001,
+          "y": 0.016502,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-30.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:22.808000",
+      "led_positions": [
+        {
+          "x": 0.014708,
+          "y": 0.014708,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-31.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:23.470000",
+      "led_positions": [
+        {
+          "x": 0.016502,
+          "y": 0.012662000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-32.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:24.133000",
+      "led_positions": [
+        {
+          "x": 0.018013,
+          "y": 0.010400000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-33.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:24.792000",
+      "led_positions": [
+        {
+          "x": 0.019216999999999998,
+          "y": 0.00796,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-34.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:25.453000",
+      "led_positions": [
+        {
+          "x": 0.020091,
+          "y": 0.005383,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-35.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:26.114000",
+      "led_positions": [
+        {
+          "x": 0.020622,
+          "y": 0.002715,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-36.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:26.774000",
+      "led_positions": [
+        {
+          "x": 0.020800000000000003,
+          "y": 0.0,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-37.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:27.438000",
+      "led_positions": [
+        {
+          "x": 0.020622,
+          "y": -0.002715,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-38.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:28.097000",
+      "led_positions": [
+        {
+          "x": 0.020091,
+          "y": -0.005383,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-39.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:28.756000",
+      "led_positions": [
+        {
+          "x": 0.019216999999999998,
+          "y": -0.00796,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-40.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:29.418000",
+      "led_positions": [
+        {
+          "x": 0.018013,
+          "y": -0.010400000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-41.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:30.086000",
+      "led_positions": [
+        {
+          "x": 0.016502,
+          "y": -0.012662000000000001,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-42.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:30.739000",
+      "led_positions": [
+        {
+          "x": 0.014708,
+          "y": -0.014708,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-43.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:31.402000",
+      "led_positions": [
+        {
+          "x": 0.012662000000000001,
+          "y": -0.016502,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-44.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:32.063000",
+      "led_positions": [
+        {
+          "x": 0.010400000000000001,
+          "y": -0.018013,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-45.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:32.724000",
+      "led_positions": [
+        {
+          "x": 0.00796,
+          "y": -0.019216999999999998,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-46.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:33.383000",
+      "led_positions": [
+        {
+          "x": 0.005383,
+          "y": -0.020091,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    },
+    {
+      "filename": "imG-06-47.npy",
+      "channel": "G",
+      "exposure": 0.06,
+      "captured_at": "2026-07-28T12:22:34.043000",
+      "led_positions": [
+        {
+          "x": 0.002715,
+          "y": -0.020622,
+          "z": 0.0625
+        }
+      ],
+      "wavelength": 5.25e-07
+    }
+  ],
+  "metadata": {
+    "sample": "USAF 1951 resolution target",
+    "target_finest_group": 9,
+    "acquisition_duration_s": 93.195,
+    "analog_gain": 5,
+    "sensor_crop_origin": {
+      "x": 1024,
+      "y": 616
+    },
+    "camera": "Raspberry Pi Camera Module v2 (Sony IMX219), 1.12 um pixels",
+    "objective": "Raspberry Pi Camera v2 lens, f/2.0",
+    "led_board": {
+      "pattern": "concentric rings",
+      "leds_per_ring": [
+        1,
+        8,
+        12,
+        16,
+        24,
+        36,
+        48
+      ],
+      "led_count": 145
+    },
+    "notes": [
+      "1232x1232 crop of the full sensor, origin given by sensor_crop_origin.",
+      "numerical_aperture set to the measured 0.15 (acquisition software recorded 0.18).",
+      "LED positions rotated 90 degrees on 2026-10-29, (x, y) -> (-y, x), to match the landscape image axes; the acquisition software had written them in the earlier portrait frame. Verified against brightfield capture spectra and reconstructions."
+    ]
+  }
+}

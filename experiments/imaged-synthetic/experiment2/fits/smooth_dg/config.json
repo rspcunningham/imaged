@@ -1,0 +1,9 @@
+{
+  "start": "smooth",
+  "method": "dg",
+  "learning_rate": 995328.0,
+  "eps": 0.0,
+  "steps": 1000,
+  "engine": "fast",
+  "scale": 1.0
+}

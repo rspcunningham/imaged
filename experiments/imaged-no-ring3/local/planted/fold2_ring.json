@@ -1,0 +1,8 @@
+{
+  "fold": 2,
+  "model": "ring",
+  "views": 32,
+  "max_relative_rmse": 4.2495880228283797e-07,
+  "direct_check": 2.7755575615628914e-16,
+  "support_pixels": 20997
+}

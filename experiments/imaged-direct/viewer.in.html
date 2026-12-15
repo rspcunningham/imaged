@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One pass • Chart comparison</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;color:#18344b;margin:0 auto;max-width:1720px;padding:24px min(3vw,48px);background:white}
+h1{font-size:clamp(22px,2vw,31px);line-height:1.18;margin:0;letter-spacing:-.03em}
+p{font-size:15px;line-height:1.5;color:#4d6377;margin:8px 0 14px}
+header,nav,label,.group,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.foot{justify-content:space-between}
+nav{margin:18px 0 22px;gap:14px 32px}
+label,.group{font-size:14px;font-weight:600;gap:6px}
+button,select{cursor:pointer;border:1px solid #cad5dd;color:#18344b;font:inherit;line-height:1.3;background:#fff;padding:6px 12px;border-radius:7px}
+button:hover,select:hover{background:#eaf3f7}
+button[aria-pressed=true]{background:#173d56;color:white;border-color:#173d56}
+main{display:grid;gap:1.2vw;grid-template-columns:repeat(4,minmax(0,1fr))}
+article{min-width:0}
+h2{font-size:clamp(16px,1.5vw,22px);margin:0 0 5px;letter-spacing:-.018em}
+article p{font-size:clamp(12px,1.1vw,15px);margin:0 0 10px}
+canvas{display:block;width:100%;aspect-ratio:240/325;cursor:zoom-in;background:#eaf3f7}
+small{display:block;font-size:13px;line-height:1.6;color:#4d6377}
+.scale{font-size:13px;color:#233e51;display:flex;gap:10px;align-items:center;margin:12px 0}
+#rule{display:inline-block;border-bottom:4px solid #233e51}
+.foot{margin:12px 0;gap:5px}
+@media(max-width:860px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}nav{margin:10px 0 18px;gap:10px}button,select{font-size:13px;padding:5px 8px}p{font-size:14px}article p{margin-bottom:5px}.foot{justify-content:start}}
+main.synthetic{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:860px){main.synthetic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button:disabled{opacity:.45;cursor:default}article[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><h1>Reconstructing the resolution chart</h1><small>97 exposures &nbsp;·&nbsp; Ring 3 excluded &nbsp;·&nbsp; Frozen networks</small></header>
+<p>Choose a feature or click any panel to zoom in on the same location across methods. The solver update count applies only to the July solver.</p>
+<nav aria-label="Comparison settings">
+<div class="group"><button data-field="j">July</button><button data-field="s">Synthetic</button></div>
+<div class="group"><button data-view="full">Full chart</button><button data-view="square">Square edge</button><button data-view="bars">Finest bars</button></div>
+<label>Solver updates <select id="updates"><option value="1000">1,000</option><option value="200">200</option></select></label>
+<label>Display <select id="range"><option value="linear">Linear intensity</option><option value="sqrt">Highlight detail</option></select></label>
+</nav>
+<main id="panelset">
+<article id="truth" hidden><h2>Ground truth</h2><p>Known intensity</p><canvas aria-label="Ground truth"></canvas></article>
+<article><h2>Centre LED</h2><p>Single exposure</p><canvas aria-label="Centre LED"></canvas></article>
+<article><h2 style="color:#b54420">Original solver</h2><p id="desc"></p><canvas aria-label="Original solver"></canvas></article>
+<article><h2 style="color:#1d61a0">CNN</h2><p>One pass</p><canvas aria-label="CNN"></canvas></article>
+<article><h2 style="color:#007964">Transformer</h2><p>One pass</p><canvas aria-label="Transformer"></canvas></article>
+</main>
+<div class="foot"><div class="scale"><span id="rule"></span><span id="length"></span></div><small id="limits"></small></div>
+<small id="note"></small>
+<script>
+const $=id=>document.getElementById(id),panels=[...document.querySelectorAll('canvas')];
+const data=__DATA__,rasters=new Map();
+function raster(key,wide){
+  const id=key+wide;
+  if(rasters.has(id))return rasters.get(id);
+  const t=data[key],src=document.createElement('canvas');
+  src.width=t.w;src.height=t.h;
+  const g=src.getContext('2d'),px=g.createImageData(t.w,t.h),bytes=atob(t.buf);
+  if(bytes.length!==t.w*t.h*2)throw Error('Unexpected array length');
+  for(let i=0;i<t.w*t.h;i++){
+    let v=(bytes.charCodeAt(i*2)+256*bytes.charCodeAt(i*2+1))/8192;
+    px.data[4*i]=px.data[4*i+1]=px.data[4*i+2]=255*(wide?Math.sqrt(v)/2.4:v/(key[0]==='j'?1.3:1.7));
+    px.data[4*i+3]=255;
+  }
+  g.putImageData(px,0,0);
+  if(rasters.size>=10)rasters.delete(rasters.keys().next().value);
+  rasters.set(id,src);
+  return src;
+}
+let field='j',view='full',windowBox,picked;
+const areas={j:{full:[120,162.5,240],square:[57,80,108],bars:[108,213,39]},
+             s:{full:[72,72,144],square:[18,18,35],bars:[119,102,54]}};
+function scale(){
+  let um=windowBox[2]*1.12/2.7;
+  let size=um>=42?10:um>=17?5:2;
+  $('length').textContent=size+' µm';
+  $('rule').style.width=(panels[1].getBoundingClientRect().width*size/um)+'px';
+}
+function render(){
+ const real=field==='j',wide=$('range').value==='sqrt',step=real?Number($('updates').value):1000;
+ const w0=real?240:144,h0=real?325:144;
+ let [cx,cy,w]=areas[field][view]||picked;
+ let h=w*h0/w0,x=Math.max(0,Math.min(w0-w,cx-w/2)),y=Math.max(0,Math.min(h0-h,cy-h/2));
+ windowBox=[x,y,w,h];
+ $('panelset').className=real?'':'synthetic';
+ $('truth').hidden=real;
+ if(!real)$('updates').value='1000';
+ $('updates').disabled=!real;
+ for(const b of document.querySelectorAll('button[data-field]'))b.setAttribute('aria-pressed',String(field===b.dataset.field));
+ for(const b of document.querySelectorAll('button[data-view]'))b.setAttribute('aria-pressed',String(view===b.dataset.view));
+ $('desc').textContent=step.toLocaleString('en-US')+' updates'+(real?'':' · true phase');
+ $('limits').textContent=wide?'Square root of intensity up to 2.4 times reference amplitude.':'Linear intensity up to '+(real?'1.3':'1.7')+' times white. Brighter values appear white.';
+ $('note').textContent=real?'July 28 green channel, dark corrected. All methods use the same clear patch as a white reference. The scale uses the nominal magnification.':'Simulated centre exposure with its known background subtracted. All intensities use the true clear glass as reference. The original solver was given the true phase and optics. Two squares in the first row have intentionally bright edges.';
+ const keys=['truth','centre','original'+step,'cnn','transformer'];
+ panels.forEach((c,i)=>{
+   if(real&&i===0)return;
+   const src=raster(field+keys[i],wide),r=src.width/w0;
+   c.width=w0*4;c.height=h0*4;
+   c.style.aspectRatio=w0+'/'+h0;
+   const g=c.getContext('2d');
+   g.imageSmoothingEnabled=true;
+   g.imageSmoothingQuality='low';
+   g.drawImage(src,r*x,r*y,r*w,r*h,0,0,c.width,c.height);
+ });
+ scale();
+}
+for(const b of document.querySelectorAll('button[data-field]'))b.onclick=()=>{field=b.dataset.field;view='full';render()};
+for(const b of document.querySelectorAll('button[data-view]'))b.onclick=()=>{view=b.dataset.view;render()};
+$('range').onchange=$('updates').onchange=render;
+for(const c of panels)c.onclick=e=>{
+ const a=c.getBoundingClientRect(),[x,y,w,h]=windowBox;
+ picked=[x+(e.clientX-a.left)/a.width*w,y+(e.clientY-a.top)/a.height*h,Math.max(16,w/4)];
+ view='local';render();
+};
+window.addEventListener('resize',scale);
+render();
+</script>
+</body></html>

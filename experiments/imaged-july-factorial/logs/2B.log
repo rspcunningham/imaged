@@ -1,0 +1,13 @@
+2 B 0 loss 0.0018690 halo 0.256 width 0.0000 time 0.2
+2 B 10 loss 0.0007011 halo 0.082 width 0.0000 time 3.4
+2 B 50 loss 0.0005056 halo 0.097 width 0.0000 time 17.2
+2 B 100 loss 0.0004647 halo 0.198 width 0.0000 time 35.6
+2 B 200 loss 0.0004468 halo 0.311 width 0.0000 time 70.1
+2 B 300 loss 0.0004407 halo 0.370 width 0.0000 time 104.4
+2 B 400 loss 0.0004373 halo 0.420 width 0.0000 time 135.9
+2 B 500 loss 0.0004350 halo 0.461 width 0.0000 time 173.2
+2 B 600 loss 0.0004333 halo 0.496 width 0.0000 time 208.6
+2 B 700 loss 0.0004321 halo 0.528 width 0.0000 time 243.2
+2 B 800 loss 0.0004310 halo 0.559 width 0.0000 time 272.1
+2 B 900 loss 0.0004301 halo 0.588 width 0.0000 time 301.3
+2 B 1000 loss 0.0004294 halo 0.615 width 0.0000 time 325.8

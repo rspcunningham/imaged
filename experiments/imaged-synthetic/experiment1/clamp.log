@@ -1,0 +1,16 @@
+0 overshoot 0.1111 baseline 0.1111 loss 0.000205474 0.12
+1 overshoot 0.1358 baseline 0.1149 loss 0.0001512798 0.27
+5 overshoot 0.2102 baseline 0.1316 loss 5.906877e-05 0.73
+10 overshoot 0.2661 baseline 0.1582 loss 2.637781e-05 1.26
+25 overshoot 0.2523 baseline 0.3084 loss 6.083909e-06 3.13
+50 overshoot 0.2101 baseline 0.4430 loss 7.099528e-07 5.86
+100 overshoot 0.1807 baseline 0.4760 loss 9.219158e-08 11.8
+200 overshoot 0.1816 baseline 0.4904 loss 2.304773e-08 21.85
+300 overshoot 0.1838 baseline 0.5002 loss 1.114519e-08 33.04
+400 overshoot 0.1840 baseline 0.5040 loss 6.750005e-09 46.54
+500 overshoot 0.1840 baseline 0.5062 loss 4.548447e-09 56.66
+600 overshoot 0.1838 baseline 0.5104 loss 3.250396e-09 66.48
+700 overshoot 0.1837 baseline 0.5153 loss 2.407852e-09 76.22
+800 overshoot 0.1836 baseline 0.5220 loss 1.827777e-09 85.63
+900 overshoot 0.1834 baseline 0.5283 loss 1.412889e-09 95.82
+1000 overshoot 0.1833 baseline 0.5347 loss 1.108488e-09 106.18

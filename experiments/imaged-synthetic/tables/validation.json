@@ -1,0 +1,8 @@
+{
+  "views": 129,
+  "exact_field_relative_l2": 0.0,
+  "truth_reparameterized_train_mse": 7.275931489993267e-16,
+  "truth_reparameterized_test_mse": 7.646323115959811e-16,
+  "full_grid_max_view_relative_l2": 5.536759179092055e-07,
+  "raw_max_view_relative_l2": 6.174927059502089e-07
+}

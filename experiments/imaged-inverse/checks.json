@@ -1,0 +1,9 @@
+{
+  "path_samples_per_checkpoint": 9,
+  "true_replay_mse": 0.0,
+  "white_zero_phase_pixels": 253050,
+  "restricted_nullity_lower": 95840,
+  "rms_ratio_16_vs_4": 3358.241101602261,
+  "hybrid_replay_count": 10,
+  "max_relative_replay_difference": 2.4071034477879394e-05
+}

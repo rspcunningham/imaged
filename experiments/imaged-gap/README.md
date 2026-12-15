@@ -1,0 +1,17 @@
+# Does the average reflect a typical image?
+
+All scores come from the same four per-LED background fits on one July chart, excluding ring 3 and its dark frame. The center was present in all fits, so only the 128 other LEDs enter the comparison. No reconstruction was retrained here.
+
+For image i, T is the arithmetic mean of its three in-training losses. H is its single out-of-fold loss. The figure shows 100 × (H/T − 1) per image. A positive value favors the fits that saw the image. The pooled percentage is 100 × (sum H / sum T − 1). High-loss images have greater influence on the pooled percentage. The median gives every image the same weight.
+
+## Why the results differ
+
+1. **Original figure.** In training, use all pixels and the fitted gain and offset. In the holdout, fit gain and offset on support pixels and score the query pixels. Each fold divides intensities by the maximum of the training images for that fold. When fold 1 withholds the brightest image, imG-01-05.npy, the divisor drops from 4.174 million to 3.282 million. This makes raw errors from different folds hard to compare. A single LED is compared across folds in this figure. The earlier comparison between different background models on the same held-out LED used the same divisor for both candidates.
+2. **Common scale.** Keep the original training and holdout pixel rules and original calibration coefficients. Convert both predicted and measured intensities into the units defined by the central image's maximum corrected intensity (2.800 million), available in every fold. Recompute squared amplitude loss with the same 0.01 floor in these units. Do not rescale the finished losses, because of the floor.
+3. **Matched scoring.** Keep the common units. For every saved reconstruction of each LED, calibrate a gain and an offset on the same support pixels and score the same query pixels. Rotate through all four masks. The in-training reconstructions still saw the image while fitting the object and pupil. This measures how inclusion in the fit changes subsequent prediction under a common calibration rule. The training procedure itself, including its original normalization, remains unchanged.
+
+In [the summary](summary.csv), images are ranked by the signed change in loss H − T, largest increase first. The columns ending in net_share use the sum of all signed differences as denominator. Negative changes can cancel positive ones, so a net share can exceed 100%. The positive_share columns instead divide by the sum of positive changes alone. Dropping the largest increases is a sensitivity check selected after looking at the data. All images remain in the primary results. Overlapping folds on one target cannot establish performance on independent scenes.
+
+## Reproduce
+
+Run `python summarize.py` and `python plot.py` with pandas, NumPy and Matplotlib to rebuild the tables and figures. For fresh scoring, use the [previous reconstruction](../imaged-no-ring3/METHODS.md) and [loss extraction](../imaged-ring-loss/README.md) instructions. Keep these directories as siblings. After creating the extraction cache, run `python rescore.py --cache /path/to/cache` and `python common_scale.py --cache /path/to/cache` with SciPy before rebuilding the tables. The rescore script checks the earlier sensitivity scores, which matched the scale within each LED using its own test fold. The last two panels here instead use a single center-based unit across all folds and LEDs.

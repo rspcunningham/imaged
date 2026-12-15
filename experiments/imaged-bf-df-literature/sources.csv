@@ -1,0 +1,28 @@
+author,year,venue_or_version,title,publication,open_text,evidence_used
+Zach et al.,2025,Optics Express,Perturbative Fourier ptychographic microscopy for fast quantitative phase imaging,https://doi.org/10.1364/oe.560811,https://arxiv.org/abs/2501.07308,"§3, Fig. 4, Appendix E, Fig. 5"
+Cao et al.,2024,Nature Communications,"High-resolution, large field-of-view label-free imaging via aberration-corrected, closed-form complex field reconstruction",https://doi.org/10.1038/s41467-024-49126-y,https://pmc.ncbi.nlm.nih.gov/articles/PMC11148160/,Fig. 2
+Claveau et al.,2020,Optics Express,Structure-dependent amplification for denoising and background correction in Fourier ptychographic microscopy,https://doi.org/10.1364/OE.403780,https://pmc.ncbi.nlm.nih.gov/articles/PMC7771892/,Fig. 1
+Eckert et al.,2018,Applied Optics,Efficient illumination angle self-calibration in Fourier ptychography,https://doi.org/10.1364/AO.57.005434,https://arxiv.org/abs/1804.03299,Fig. 1 and §2
+Yeh et al.,2015,Optics Express,Experimental robustness of Fourier ptychography phase retrieval algorithms,https://doi.org/10.1364/OE.23.033214,https://arxiv.org/abs/1511.02986,Fig. 7
+Tian et al.,2015,Optica,Computational illumination for high-speed in vitro Fourier ptychographic microscopy,https://doi.org/10.1364/optica.2.000904,https://arxiv.org/abs/1506.04274,Fig. 1 and methods
+Wei et al.,2021,Ultramicroscopy,Parameter retrieval of small particles in dark-field Fourier ptychography and a rectangle in real-space ptychography,https://doi.org/10.1016/j.ultramic.2021.113335,https://arxiv.org/abs/2009.01652,"§§4–5, dark-field example"
+Chen et al.,2019,Optics Express,Apodized coherent transfer function constraint for partially coherent Fourier ptychographic microscopy,https://doi.org/10.1364/oe.27.014099,,Abstract
+Cheng et al.,2023,Applied Optics,High-precision Fourier ptychographic microscopy based on Gaussian apodization coherent transfer function constraints,https://doi.org/10.1364/ao.483818,,Abstract
+Dong et al.,2014,Biomedical Optics Express,Spectral multiplexing and coherent-state decomposition in Fourier ptychographic imaging,https://doi.org/10.1364/boe.5.001757,https://arxiv.org/abs/1405.0220,§2
+Yang et al.,2022,Biomedical Optics Express,Fourier ptychography multi-parameter neural network with composite physical priori optimization,https://doi.org/10.1364/boe.456380,https://arxiv.org/abs/2202.10239,Eq. 17
+Chen et al.,2025,Light Science & Applications,Uncertainty-aware Fourier ptychography,https://doi.org/10.1038/s41377-025-01915-w,https://pmc.ncbi.nlm.nih.gov/articles/PMC12234902/,Figs. 1–2 and 6
+Zhang et al.,2025,Advanced Science,High‐Fidelity Computational Microscopy via Feature‐Domain Phase Retrieval,https://doi.org/10.1002/advs.202413975,https://pmc.ncbi.nlm.nih.gov/articles/PMC12140312/,Fig. 2
+Qiong et al.,2024,Optics Letters,Optimization of the FPM iterative process based on bright-field spectral overlap rate analysis,https://doi.org/10.1364/ol.533856,,Abstract
+Ma et al.,2024,Optics Express,LED-based temporal variant noise model for Fourier ptychographic microscopy,https://doi.org/10.1364/oe.518908,,Abstract
+Li et al.,2016,IEEE Transactions on Signal Processing,Optimal Sample Complexity for Blind Gain and Phase Calibration,https://doi.org/10.1109/tsp.2016.2598311,https://arxiv.org/abs/1512.07293,§2
+Barmherzig et al.,2019,arXiv,Holographic Phase Retrieval and Reference Design,,https://arxiv.org/abs/1901.06453,Reference design under Poisson noise
+Lawrence et al.,2021,arXiv,Phase Retrieval with Holography and Untrained Priors: Tackling the Challenges of Low-Photon Nanoscale Imaging,,https://arxiv.org/abs/2012.07386,Reference and model priors
+Chen et al.,2022,Optics Express,Fourier ptychographic microscopy with untrained deep neural network priors,https://doi.org/10.1364/OE.472171,,Abstract
+You et al.,2026,Advanced Science,Gap‐Free Information Transfer in 4D‐STEM via Fusion of Complementary Scattering Channels,https://doi.org/10.1002/advs.76620,https://pmc.ncbi.nlm.nih.gov/articles/PMC13393279/,Bright-field and dark-field fusion
+Aidukas et al.,2022,Optics Express,Addressing phase-curvature in Fourier ptychography,https://doi.org/10.1364/oe.458657,https://arxiv.org/abs/2111.06243,"Eqs. 3–4 and 21–25, Figs. 6–7, §§4–5"
+Zhou et al.,2018,Optics Express,Fast and robust misalignment correction of Fourier ptychographic microscopy for full field of view reconstruction,https://doi.org/10.1364/oe.26.023661,https://arxiv.org/abs/1803.00395,"Eq. 5, Figs. 6–8 of author preprint. Published abstract also checked"
+Song et al.,2019,APL Photonics,Full-field Fourier ptychography (FFP): Spatially varying pupil modeling and its application for rapid field-dependent aberration metrology,https://doi.org/10.1063/1.5090552,https://arxiv.org/abs/1905.00162,Figs. 3–4 and 12
+Pan et al.,2019,Optics and Lasers in Engineering,Vignetting effect in Fourier ptychographic microscopy,https://doi.org/10.1016/j.optlaseng.2019.02.015,https://arxiv.org/abs/1710.06717,Figs. 2–4
+Zheng et al.,2022,Biomedical Optics Express,Robust full-pose-parameter estimation for the LED array in Fourier ptychographic microscopy,https://doi.org/10.1364/boe.467622,https://arxiv.org/abs/2206.05451,Fig. 3 and Eqs. 8–10
+Meshreki et al.,2024,Optica Open preprint,Vignetting Effects: a Tool to Characterize a Fourier Ptychographic Microscope,https://doi.org/10.1364/opticaopen.25623801.v1,https://arxiv.org/abs/2404.11242,Fig. 2 and Table 1
+Aidukas et al.,2019,Scientific Reports,"Low-cost, sub-micron resolution, wide-field computational microscopy using opensource hardware",https://doi.org/10.1038/s41598-019-43845-9,https://pmc.ncbi.nlm.nih.gov/articles/PMC6520337/,"Eq. 2, Fig. 2e, Fig. 6a,c and Methods on segment-wise LED calibration"

@@ -1,0 +1,36 @@
+Normalization delta mu 0.0
+Normalization delta scale 0.0
+Normalization delta center_bg 0.0
+{'sha256': {'cnn': '02c6c6b4af0d0904d9bdebc303b01b19e1d21d420456f2d1b02d4996d33db460', 'transformer': '0c1d8274a2c3808515953f87400b7d167c5c3e02df910e3bf4fbf9ab6f10329b'}, 'parameter_counts': {'cnn': 115552, 'transformer': 113424}}
+Chart re-render maximum difference 0.0
+{'method': 'truth', 'halo_percent': 0.0, 'planted_rim_percent': 17.99999944351589, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 2.6182580555753575e-28, 'whole_amplitude_rmse': 0.0, 'interior': 0.0}
+{'method': 'original', 'halo_percent': 53.47496294618954, 'planted_rim_percent': 63.862445327012374, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.4682815317205002, 'whole_amplitude_rmse': 0.06396927684545517, 'interior': 0.06950119882822037}
+{'method': 'cnn', 'halo_percent': 5.713233243950677, 'planted_rim_percent': 21.85946324714323, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.25263867804941864, 'whole_amplitude_rmse': 0.05921224132180214, 'interior': 0.029600733891129494}
+{'method': 'transformer', 'halo_percent': 17.588251597877978, 'planted_rim_percent': 28.410790119681685, 'finest_gaps_of_four': 4, 'finest_intensity_rmse': 0.3406293137634082, 'whole_amplitude_rmse': 0.06567230075597763, 'interior': 0.048714566975831985}
+July negative proportion 0.0427812784910202
+Both CNN predictions match archived results
+[{'axis': 'X', 'method': 'cnn', 'before': 0.0, 'after': 1.0173593759536743}, {'axis': 'X', 'method': 'transformer', 'before': 0.22956582903862, 'after': 0.9527320861816406}, {'axis': 'Y', 'method': 'cnn', 'before': 0.0, 'after': 0.9248722791671753}, {'axis': 'Y', 'method': 'transformer', 'before': 0.11178592592477798, 'after': 0.8736854791641235}]
+All frozen checks passed
+     method  halo_percent  square  rim_81  rim_86  local_halo  white_cv  bf_gaps  bf_modulation  bf_mod_x  bf_mod_y  bf_phase_error  recon_gaps  recon_modulation  recon_mod_x  recon_mod_y  recon_phase_error
+     centre       24.7118 35.0486 31.8199  7.2670     24.6124    0.1068        2         0.0127    0.0177    0.0076         66.8109           1            0.0166       0.0292       0.0040            63.9422
+   original       62.9642 37.8511 81.9184 69.1232     64.6106    0.1104        2         0.3031    0.1046    0.5017         79.0243           3            0.2779       0.0987       0.4571            52.9294
+        cnn       28.6157 37.7995 30.1777 17.8698     22.4226    0.0965        0         0.3996    0.2973    0.5019        117.7851           3            0.3551       0.3381       0.3720            44.5187
+transformer        9.3636  1.0070 15.6655 11.4184     12.4702    0.0849        1         0.1388    0.1418    0.1359        121.2492           3            0.1369       0.1511       0.1228            44.6496
+original200       23.8862  7.2202 40.8159 23.6224     24.6981    0.0822        3         0.0776    0.0672    0.0880         30.1153           0            0.0629       0.0689       0.0568            99.1457
+placements             finest_gaps_of_four          finest_intensity_rmse                   halo_percent                    
+                            min mean max                   min     mean      max          min      mean       max
+method                                                                                                           
+cnn                           4  4.0   4               0.24973  0.26584  0.28611      4.32693   5.41224   5.98942
+transformer                   4  4.0   4               0.33519  0.34293  0.35106     15.35512  17.14398  18.43741
+grid             finest_gaps_of_four          finest_intensity_rmse                   halo_percent                     interior_change                  
+                            min mean max                   min     mean      max          min      mean       max             min     mean      max
+method                                                                                                                                             
+cnn                           4  4.0   4               0.25264  0.25264  0.25264      5.71323   5.71323   5.71323             0.0  0.00000  0.00000
+transformer                   4  4.0   4               0.31024  0.34351  0.38684     11.77586  16.07817  19.67208             0.0  0.02638  0.03345
+                 rmse  interior
+method                         
+cnn          0.065584  0.043158
+transformer  0.067939  0.052991
+rmse transformer wins 18 out of 64
+interior transformer wins 0 out of 64
+Checked both charts, zoom, intensity ranges, solver controls and click bounds. 476 draw calls.

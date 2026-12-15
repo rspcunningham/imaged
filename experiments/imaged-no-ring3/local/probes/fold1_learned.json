@@ -1,0 +1,8 @@
+{
+  "fold": 1,
+  "model": "learned",
+  "views": 32,
+  "max_relative_rmse": 4.106499329805179e-07,
+  "direct_check": 1.942890293094024e-16,
+  "support_pixels": 20997
+}

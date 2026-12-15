@@ -1,0 +1,21 @@
+{
+  "fold0_sha256": "f7643fb4f263879e9c4a0c2e480790bca4ef4d1ca883a857a67058d2acce532d",
+  "fold1_sha256": "da1aff5d006920f82a14f5c3d60b0fb173caf3e9c693a32c051830ab7fa39e3b",
+  "fold2_sha256": "f3651278bc5f9d08eebefec910e58e8773fbebe617037fa0938984e80b46eb10",
+  "fold3_sha256": "b3b20311a970074a4b236bdc3fb1bb3b22a25b31fa43e8be2bc2d8ec9ea8eb85",
+  "unique_held_out": 128,
+  "max_relative_replay_error": 3.253268303637924e-07,
+  "training_replays": 108,
+  "held_out_predictions": 3456,
+  "archive_error_halo": 0.0,
+  "archive_error_corr": 1.1102230246251565e-16,
+  "archive_error_gaps": 0.0,
+  "archive_error_local": 0.0,
+  "archive_error_mse": 1.0795927997062083e-09,
+  "archive_error_g9": 1.5540596999367995e-09,
+  "archive_error_detail": 2.268629999569588e-11,
+  "paired_diagnostic_replays": 768,
+  "additional_alignment_fits": 16,
+  "max_alignment_replay_error": 3.355680067151923e-07,
+  "max_stripe_score_difference": 6.661338147750939e-16
+}

@@ -1,0 +1,8 @@
+{
+  "fold": 3,
+  "model": "zero",
+  "views": 32,
+  "max_relative_rmse": 4.2557557072028786e-07,
+  "direct_check": 1.6653345369377348e-16,
+  "support_pixels": 20997
+}

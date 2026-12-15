@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imaging • Frozen reconstructions</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;color:#18344b;margin:0 auto;max-width:1720px;padding:24px min(3vw,48px);background:white}
+h1{font-size:clamp(22px,2vw,31px);line-height:1.18;margin:0;letter-spacing:-.03em}
+p{font-size:15px;line-height:1.5;color:#4d6377;margin:8px 0 14px}
+header,nav,label,.group,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.foot{justify-content:space-between}
+nav{margin:18px 0 22px;gap:14px 32px}
+label,.group{font-size:14px;font-weight:600;gap:6px}
+button,select{cursor:pointer;border:1px solid #cad5dd;color:#18344b;font:inherit;line-height:1.3;background:#fff;padding:6px 12px;border-radius:7px}
+button:hover,select:hover{background:#eaf3f7}
+button[aria-pressed=true]{background:#173d56;color:white;border-color:#173d56}
+main{display:grid;gap:1.2vw;grid-template-columns:repeat(4,minmax(0,1fr))}
+article{min-width:0}
+h2{font-size:clamp(16px,1.5vw,22px);margin:0 0 5px;letter-spacing:-.018em}
+article p{font-size:clamp(12px,1.1vw,15px);margin:0 0 10px}
+canvas{display:block;width:100%;aspect-ratio:240/325;cursor:zoom-in;background:#eaf3f7}
+small{display:block;font-size:13px;line-height:1.6;color:#4d6377}
+.scale{font-size:13px;color:#233e51;display:flex;gap:10px;align-items:center;margin:12px 0}
+#rule{display:inline-block;border-bottom:4px solid #233e51}
+.foot{margin:12px 0;gap:5px}
+@media(max-width:860px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}nav{margin:10px 0 18px;gap:10px}button,select{font-size:13px;padding:5px 8px}p{font-size:14px}article p{margin-bottom:5px}.foot{justify-content:start}}
+input{accent-color:#007b67;width:9rem}output{font-variant-numeric:tabular-nums}article small{margin-top:7px}a{color:#006b68}
+</style>
+</head>
+<body>
+<header><h1>Reconstructing the bar patterns</h1><small>97 input views &nbsp;·&nbsp; Ring 3 excluded &nbsp;·&nbsp; Fixed weights</small></header>
+<p>Click a point to enlarge it across all four panels. Move the slider to compare successive updates from the frozen CNN.</p>
+<nav aria-label="Comparison">
+<div class="group"><button data-case="s">Synthetic</button><button data-case="j">July</button></div>
+<label>Step <input aria-label="Test-time step" type="range" min="0" max="8" value="8" id="step"><output id="stepout">8 / 8</output></label>
+<div class="group"><button data-view="full">Full chart</button><button data-view="edge">Square</button><button data-view="bars">Finest bars</button></div>
+<label>Display <select id="mode"><option value="default">Linear intensity</option><option value="wide">Highlight detail</option></select></label>
+</nav>
+<main>
+<article><h2 id="ref">Ground truth</h2><p id="refnote">Synthetic chart</p><canvas aria-label="Reference image"></canvas><small id="refmetric"></small></article>
+<article><h2 style="color:#1d61a0">Frozen CNN</h2><p>Single pass</p><canvas aria-label="CNN"></canvas><small id="cnn"></small></article>
+<article><h2 style="color:#007b67">Iterative transformer</h2><p>Learned corrections</p><canvas aria-label="Iterative transformer"></canvas><small id="iter"></small></article>
+<article><h2 style="color:#804a9f">Cold diffusion</h2><p>Reverse degradation</p><canvas aria-label="Cold diffusion"></canvas><small id="cold"></small></article>
+</main>
+<div class="foot"><div class="scale"><span id="rule"></span><span id="length"></span></div><small id="limits"></small></div>
+<small id="explain"></small>
+<script>
+const $=id=>document.getElementById(id),canvases=[...document.querySelectorAll('canvas')];
+const data=__DATA__,metrics=__METRICS__;
+let field='s',view='full',picked,box;
+let rasters=new Map();
+function raster(key,wide){
+ const id=key+wide;
+ if(rasters.has(id))return rasters.get(id);
+ const c=document.createElement('canvas');
+ c.width=data[key].w;c.height=data[key].h;
+ const g=c.getContext('2d'),px=g.createImageData(c.width,c.height),raw=atob(data[key].a);
+ if(raw.length!==c.width*c.height)throw Error('Unexpected data length');
+ for(let i=0;i<raw.length;i++){
+   let v=raw.charCodeAt(i)/100;
+   let y=255*(wide?v/2.4:v*v/(field==='j'?1.3:1.7));
+   px.data[i*4]=px.data[i*4+1]=px.data[i*4+2]=y;px.data[i*4+3]=255;
+ }
+ g.putImageData(px,0,0);
+ if(rasters.size>=10)rasters.delete(rasters.keys().next().value);
+ rasters.set(id,c);
+ return c;
+}
+const presets={s:{full:[72,72,144],edge:[18,18,33],bars:[123,101.5,52]},j:{full:[120,162.5,240],edge:[57,58,115],bars:[108,201,62]}};
+function scale(){
+ const um=box[2]*1.12/2.7;
+ const length=um>=42?10:um>=17?5:2;
+ $('length').textContent=length+' µm';
+ $('rule').style.width=(canvases[0].getBoundingClientRect().width*length/um)+'px';
+}
+function render(){
+ let real=field==='j',wide=$('mode').value==='wide',t=Number($('step').value);
+ let w0=real?240:144,h0=real?325:144;
+ let [cx,cy,w]=presets[field][view]||picked;
+ let h=w*h0/w0,x=Math.max(0,Math.min(w0-w,cx-w/2)),y=Math.max(0,Math.min(h0-h,cy-h/2));
+ box=[x,y,w,h];
+ $('ref').textContent=real?'Centre LED':'Ground truth';
+ $('refnote').textContent=real?'Single exposure':'Synthetic chart';
+ $('stepout').textContent=t+' / 8';
+ $('refmetric').textContent=real?'Demosaiced and dark-subtracted':'Exact target intensity';
+ for(const b of document.querySelectorAll('button[data-case]'))b.setAttribute('aria-pressed',String(b.dataset.case===field));
+ for(const b of document.querySelectorAll('button[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===view));
+ let keys=[field+'ref',field+'cnn',field+(t?'iter'+t:'cnn'),field+(t?'cold'+t:'cnn')];
+ canvases.forEach((c,i)=>{
+   const key=keys[i],src=raster(key,wide),r=src.width/w0;
+   c.width=w0*4;c.height=h0*4;c.style.aspectRatio=w0+'/'+h0;
+   const g=c.getContext('2d');
+   g.imageSmoothingEnabled=true;g.imageSmoothingQuality='low';
+   g.drawImage(src,x*r,y*r,w*r,h*r,0,0,c.width,c.height);
+   if(i>0)$(['','cnn','iter','cold'][i]).textContent=metrics[key];
+ });
+ $('limits').textContent=wide?'Display up to 2.4 × reference amplitude':'Display up to '+(real?'1.3':'1.7')+' × reference intensity';
+ $('explain').textContent=real?'The same white patch and three edge strips are used for each reconstruction. Modulation measures the strength of the finest stripe pattern. Its value does not establish accuracy.':'The rim score measures excess brightness at 12 plain edges. Bar error is the intensity RMSE of the two finest triplets. Two of the target squares have genuine bright rims. The transparent phase square should be invisible.';
+ scale();
+}
+for(const b of document.querySelectorAll('button[data-case]'))b.onclick=()=>{field=b.dataset.case;view='full';render()};
+for(const b of document.querySelectorAll('button[data-view]'))b.onclick=()=>{view=b.dataset.view;render()};
+$('step').oninput=render;$('mode').onchange=render;
+for(const c of canvases)c.onclick=e=>{
+ const a=c.getBoundingClientRect(),[x,y,w,h]=box;
+ picked=[x+(e.clientX-a.left)/a.width*w,y+(e.clientY-a.top)/a.height*h,Math.max(14,w/3)];
+ view='local';render();
+};
+window.addEventListener('resize',scale);render();
+</script></body></html>

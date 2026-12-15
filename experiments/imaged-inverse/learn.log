@@ -1,0 +1,21 @@
+params 115552 elapsed 3.079
+{'step': 100, 'train_amplitude_rmse': np.float64(0.08521305104310327), 'seconds': 7.889176038996084}
+{'step': 200, 'train_amplitude_rmse': np.float64(0.06327079863065538), 'seconds': 12.941114601999288}
+{'step': 300, 'train_amplitude_rmse': np.float64(0.05593850487991546), 'seconds': 17.289864507998573}
+{'step': 400, 'train_amplitude_rmse': np.float64(0.053456941310282856), 'seconds': 21.648450189997675}
+{'step': 500, 'train_amplitude_rmse': np.float64(0.05067025667904916), 'seconds': 25.19026457000291}
+{'step': 600, 'train_amplitude_rmse': np.float64(0.05212545114880214), 'seconds': 28.11834115900274}
+{'step': 700, 'train_amplitude_rmse': np.float64(0.04980756584199463), 'seconds': 31.332454136994784}
+{'step': 800, 'train_amplitude_rmse': np.float64(0.047996378485923294), 'seconds': 35.10647057800088}
+{'step': 900, 'train_amplitude_rmse': np.float64(0.04631349011100768), 'seconds': 37.98414663899166}
+{'step': 1000, 'train_amplitude_rmse': np.float64(0.04495401234502211), 'seconds': 42.08252340699255}
+{'step': 1100, 'train_amplitude_rmse': np.float64(0.043494271397902594), 'seconds': 46.341649440990295}
+{'step': 1200, 'train_amplitude_rmse': np.float64(0.043499343764942515), 'seconds': 50.43030662999081}
+{'step': 1300, 'train_amplitude_rmse': np.float64(0.04325831891816327), 'seconds': 54.510719293990405}
+{'step': 1400, 'train_amplitude_rmse': np.float64(0.04193485950895847), 'seconds': 58.764235406997614}
+{'step': 1500, 'train_amplitude_rmse': np.float64(0.04097383474071374), 'seconds': 62.97544033899612}
+{'step': 1600, 'train_amplitude_rmse': np.float64(0.04062349217509775), 'seconds': 67.30632971400337}
+{'step': 1700, 'train_amplitude_rmse': np.float64(0.04043970022918275), 'seconds': 71.42414912999084}
+{'step': 1800, 'train_amplitude_rmse': np.float64(0.039810294965914025), 'seconds': 75.41358487900288}
+{'step': 1900, 'train_amplitude_rmse': np.float64(0.0394881918246062), 'seconds': 79.45875290500408}
+{'step': 2000, 'train_amplitude_rmse': np.float64(0.0398406881027764), 'seconds': 83.59737210099411}
