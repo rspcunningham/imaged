@@ -1,0 +1,10 @@
+case,model,permutation_max,shift_max
+nominal,linear,1.7881393432617188e-07,0.0
+nominal,nonlinear,1.7881393432617188e-07,0.0
+nominal,attention,1.7881393432617188e-07,0.0
+july,linear,1.7881393432617188e-07,0.0
+july,nonlinear,1.7881393432617188e-07,0.0
+july,attention,2.384185791015625e-07,0.0
+aligned,linear,1.7881393432617188e-07,0.0
+aligned,nonlinear,1.7881393432617188e-07,0.0
+aligned,attention,1.7881393432617188e-07,0.0

@@ -1,0 +1,44 @@
+frozen {'cnn': '02c6c6b4af0d0904d9bdebc303b01b19e1d21d420456f2d1b02d4996d33db460', 'pixel': '5c6ffdcae49d52ca1b0f572425ebf8aa307f84d187d82a49e402e8f25aa5c50c', 'linear': '71a4bfb2228e6b95c126cf152cf239b2966c090b5075ff18af4ea92e4e0f04ce', 'nonlinear': '38df10158ed0c8c8449b2b3e40472ffcb0ac726740ced0bceefbc2ee52c2b4c6', 'attention': 'a4b0b4db9e263701a2015923367b320e3a28734ff99ce00009ac6d783f22a8c7'}
+july 0.03
+nominal 0.44
+aligned_592300 0.56
+aligned_592301 0.57
+aligned_592302 2.84
+aligned_592303 5.68
+aligned_592304 5.85
+aligned_592305 7.92
+aligned_592306 10.3
+aligned_592307 10.89
+aligned_592308 12.64
+aligned_592309 13.24
+aligned_592310 14.96
+aligned_592311 15.59
+rotate_592312 17.04
+rotate_592313 17.64
+rotate_592314 19.53
+rotate_592315 20.17
+rotate_592316 22.03
+rotate_592317 22.27
+rotate_592318 24.17
+rotate_592319 24.85
+rotate_592320 26.2
+rotate_592321 26.84
+rotate_592322 28.58
+rotate_592323 29.38
+spiral_923900 30.8
+spiral_923901 31.4
+spiral_923902 32.87
+spiral_923903 32.94
+spiral_923904 33.04
+spiral_923905 33.93
+spiral_923906 34.5
+spiral_923907 34.53
+textures 4 37.4
+textures 8 39.3
+textures 12 41.1
+textures 16 42.7
+textures 20 44.4
+textures 24 46.1
+textures 28 47.5
+textures 32 49.2
+evaluated 49.2

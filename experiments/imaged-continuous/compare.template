@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One model, many illuminations · ImAGeD</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1900px;background:#fff;color:#122e43;font:15px/1.45 system-ui,sans-serif;padding:clamp(14px,2.5vw,44px)}
+header,nav,.tools,#geometry{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #dfe7ec;padding-bottom:15px}
+h1{font:700 clamp(22px,2.1vw,32px)/1.15 system-ui,sans-serif;letter-spacing:-.035em;margin:6px 0}
+h2{font-size:17px;line-height:1.3;margin:0 0 5px}
+p,small{margin:4px 0 8px;color:#476174}small{font-size:13px}
+b{font-size:12px;letter-spacing:.07em;color:#006b61;text-transform:uppercase}
+button,select{cursor:pointer;font:600 14px system-ui,sans-serif;background:white;color:#15354b;border-radius:6px;padding:8px 11px;border:1px solid #c4d4de}
+button:hover,select:hover{background:#e5f4f2}
+button[aria-pressed=true]{background:#153a53;border-color:#153a53;color:white}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #e38e42}
+nav{gap:14px 24px;margin:19px 0 23px;justify-content:space-between}.tools{gap:5px}
+label{font-weight:600;font-size:14px;margin-right:2px}
+#cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+#cards article{min-width:0}
+#cards article strong{display:block;color:var(--accent);font-size:clamp(14px,1.1vw,20px);letter-spacing:-.02em;line-height:1.2;border-left:4px solid;padding-left:7px;margin-bottom:8px}
+.score{font-size:clamp(11px,.85vw,14px);min-height:2.75em;color:#425c71;font-variant-numeric:tabular-nums}
+#cards canvas{width:100%;cursor:zoom-in;display:block;background:#ecf2f4}#note{margin:14px 0 18px;font-size:14px}
+#geometry{padding:14px 18px;background:#f3f7f8;border-radius:9px;flex-wrap:nowrap;gap:22px}
+#layout{width:154px;flex-shrink:0}#instrument{font-size:14px;line-height:1.6}
+footer{margin-top:24px;font-size:13px;color:#567080}
+@media(max-width:1120px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}.score{font-size:13px;min-height:2em}}
+@media(max-width:670px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#geometry{flex-wrap:wrap}#layout{width:120px}.score{min-height:3em}}
+</style></head>
+<body><header><div><b>ImAGeD &nbsp; / &nbsp; Fourier ptychography</b><h1>One model, many illuminations</h1><p>Five frozen reconstructions from the same 97 exposures. Ring 3 is excluded.</p></div>
+<div class="tools"><button id="prev" aria-label="Previous setup">←</button>
+<select id="scene" aria-label="Microscope"></select><button id="next" aria-label="Next setup">→</button></div></header>
+<nav><div class="tools"><button id="full">Full chart</button><button id="bars">Finest bars</button><button id="edges">Edge</button><button id="zoom">Zoom</button></div>
+<div class="tools"><label for="scale">Display</label><select id="scale"><option value="auto">Original limits</option><option value="1">White at 1×</option><option value="1.7">White at 1.7×</option><option value="4">White at 4×</option></select></div></nav>
+<section id="cards"></section>
+<p id="note" aria-live="polite"></p>
+<aside id="geometry"><canvas id="layout" width="340" height="340" aria-label="Illumination frequency coordinates"></canvas>
+<div><h2 id="setup"></h2><p id="instrument"></p><small>Click any chart to inspect the same point in all six panels. Arrow keys change setups. The two triplets in the synthetic detail view have been placed side by side.</small></div></aside>
+<footer>Reference and measurements share the same coordinates. All intensity scales are relative to clear white. Numerical scores use the original arrays. Display data are quantized to 8-bit amplitude and clipped above 4× intensity. This file runs offline in current browsers.</footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el('data').textContent), names=['Reference','CNN','Pixel transformer','Linear','Nonlinear','Attention pooling'], colors=['#425f71','#454e5d','#6f4c96','#00685b','#155893','#a34508'];
+let current=0,view='full',column=null, rasters=[],focus=[.5,.5],version=0,viewports=[];
+const cards=names.map((n,i)=>{
+ const card=document.createElement('article');
+ card.style.setProperty('--accent',colors[i]);
+ const title=document.createElement('strong'), score=document.createElement('div'), canvas=document.createElement('canvas');
+ title.textContent=n;score.className='score';
+ canvas.setAttribute('aria-label',n);canvas.tabIndex=0;
+ canvas.onclick=e=>{const b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+   const windows=viewports[i],z=windows[Math.min(windows.length-1,Math.floor(x*windows.length))];
+   focus=[z[0]+(x*windows.length%1)*z[2],z[1]+y*z[3]];view='zoom';paint()};
+ canvas.onkeydown=e=>{if(e.key==='Enter'){view='zoom';paint()}};
+ card.append(title,score,canvas);el('cards').appendChild(card);return {title,score,canvas};
+});
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const jul=()=>current===0;
+function boxes(){
+ if(view==='bars')return jul()?[[94/240,215/325,30/240,18/325]]:[341,470].map(y=>[460/576,(y-32)/576,64/576,64/576]);
+ if(view==='edges')return jul()?[[33/240,87/325,52/240,32/325]]:[[14/576,35/576,116/576,71/576]];
+ if(view==='zoom'){const w=.19,h=w*(jul()?240/325:1);return [[clamp(focus[0]-w/2,0,1-w),clamp(focus[1]-h/2,0,1-h),w,h]]}
+ return [[0,0,1,1]]
+}
+function layout(scene){
+ const ctx=el('layout').getContext('2d');
+ ctx.clearRect(0,0,340,340);
+ ctx.strokeStyle='#b5ccd3';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,170);ctx.lineTo(340,170);ctx.moveTo(170,0);ctx.lineTo(170,340);ctx.stroke();
+ ctx.fillStyle='#daeee9';ctx.beginPath();ctx.arc(170,170,scene.radius*532,0,Math.PI*2);ctx.fill();
+ for(const [x,y] of scene.k){ctx.fillStyle=Math.hypot(x,y)<scene.radius?'#007367':'#285a91';ctx.beginPath();ctx.arc(170+x*532,170+y*532,4.3,0,Math.PI*2);ctx.fill()}
+}
+function paint(){
+ if(!rasters.length)return;
+ const s=data.scenes[current],limit=Number(el('scale').value)||(jul()?1.3:1.7);
+ for(const v of ['full','bars','edges','zoom'])el(v).setAttribute('aria-pressed',view===v);
+ const windows=boxes();
+ cards.forEach(({title,score,canvas},i)=>{
+   title.textContent=i?names[i]:jul()?'Centre LED':'Ground truth';score.textContent=s.scores[i];
+   const raster=rasters[i],a=raster.getContext('2d'),img=a.createImageData(raster.width,raster.height);
+   const px=img.data,input=raster.samples;
+   for(let j=0;j<input.length;j++){
+     const val=Math.round(4*input[j]*input[j]/(255*limit)); const k=4*j;px[k]=px[k+1]=px[k+2]=val;px[k+3]=255
+   }
+   a.putImageData(img,0,0);
+   const w=Math.round(windows[0][2]*(jul()?960:576)),h=Math.round(windows[0][3]*(jul()?1300:576));
+   const ratio=view==='full'?1:Math.max(1,Math.floor(600/(windows.length*w)));
+   canvas.width=windows.length*w*ratio;canvas.height=h*ratio;
+   const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=(i===0&&jul());viewports[i]=windows;
+   windows.forEach(([x,y,r,b],n)=>ctx.drawImage(raster,x*raster.width,y*raster.height,r*raster.width,b*raster.height,n*w*ratio,0,w*ratio,h*ratio))
+ });
+ layout(s);
+ el('setup').textContent=s.label;
+ el('instrument').textContent=s.description+'  Each point is one illumination. The shaded disk is the central pupil with '+(jul()?'nominal ':'')+'radius '+s.radius.toFixed(4)+' cycles per camera pixel.';
+ el('note').textContent=jul()?'Rim is excess brightness. Bars measure contrast at the finest spacing. July has no high-resolution reference, so stronger contrast can include misplaced stripes.':'Rim is excess brightness at plain edges. Error measures intensity RMSE over the finest bars in units of clear white. Lower is better.';
+}
+async function load(scene){
+ const token=++version;current=scene;el('scene').value=String(scene);
+ const s=data.scenes[scene];rasters=[];el('note').textContent='Loading measurements…';
+ const list=await Promise.all([jul()?s.frames[0]:data.truth,...s.frames.slice(1)].map(async(entry,i)=>{
+    const payload=Uint8Array.from(atob(entry),ch=>ch.charCodeAt(0));
+    const stream=new Blob([payload]).stream().pipeThrough(new DecompressionStream('deflate'));
+    const r=document.createElement('canvas');r.samples=new Uint8Array(await new Response(stream).arrayBuffer());
+    r.width=scene===0?(i===0?240:960):576;r.height=scene===0?(i===0?325:1300):576;
+    if(r.samples.length!==r.width*r.height)throw Error('Frame size mismatch');
+    return r
+ }));
+ if(token===version){rasters=list;paint()}
+}
+data.scenes.forEach((scene,i)=>{const option=document.createElement('option');option.value=i;option.textContent=scene.label;el('scene').appendChild(option)});
+function choose(i){load((i+data.scenes.length)%data.scenes.length).catch(e=>{el('note').textContent=e.message})}
+el('scene').onchange=e=>choose(Number(e.target.value));
+el('prev').onclick=()=>choose(current-1);el('next').onclick=()=>choose(current+1);
+window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')choose(current-1);if(e.key==='ArrowRight')choose(current+1)});
+for(const v of ['full','bars','edges','zoom'])el(v).onclick=()=>{view=v;paint()};
+el('scale').onchange=paint;
+choose(0);
+</script></body></html>
