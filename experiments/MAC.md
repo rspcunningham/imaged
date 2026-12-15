@@ -1,6 +1,8 @@
 # Continue on an Apple silicon Mac
 
-The tested models are local. The proposed global model is implemented and has **197,744 parameters**. It has no trained checkpoint. No comparison of GPU and CPU speed was run.
+**[Start here for the latest cloud and Mac handoff](CONTINUE.md)** · [Mac report](mac-report/attention-range.html) · [Pooling results](imaged-probe/RESULTS.md)
+
+This guide covers the initial setup at 0b55d50. The [subsequent Mac report](mac-report/attention-range.html) documents global training and the five-model comparison. Inspect existing local runs before starting training.
 
 ## Set up
 
@@ -40,7 +42,7 @@ cd ../..
 
 This compares a frozen synthetic prediction with the archived result. A different backend can give different floating-point rounding. Do not use the Linux replay script directly on macOS. It compiles x86 code and the training bank uses Linux fork behavior.
 
-## Next experiment
+## Original global run
 
 Run this **only to start a new training job**, from the repository root.
 

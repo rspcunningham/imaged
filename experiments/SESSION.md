@@ -1,5 +1,7 @@
 # Research notebook
 
+**[Start here for the latest cloud and Mac handoff](CONTINUE.md)** · [Mac report](mac-report/attention-range.html) · [Pooling results](imaged-probe/RESULTS.md)
+
 December 13–15, 2026 · [Original essay](https://www.rspcunningham.com/imaging-is-learning) · [Starting source](https://github.com/rspcunningham/imaged/tree/683f0ef2e269ab252b74e49aa83eedc7a52e2dfd) · [July chart](https://huggingface.co/datasets/rspcunningham/imaged-data/tree/main/20260728-122052-usaf-g9)
 
 ## 1. Starting point and paper idea
@@ -86,8 +88,12 @@ The windowed models repeat after an eight-pixel displacement. Sliding 2×2 model
 
 The pixel model recovered a planted 18% rim at 17.1% while limiting its false halo to 3.3%. Its July vertical and horizontal stripe strengths were only 0.025 and 0.155. The CNN produced 0.297 and 0.502 but also distorted the bars. Stripe magnitude can reward the wrong phase. No July result is a calibrated modulation transfer function. Keeping 388 values increased synthetic error under both layouts. The wider networks also finished with higher training loss. One seed and a common schedule cannot determine the best achievable result for a wider model.
 
-## 10. Handoff
+## 10. Initial handoff
 
-The [learned position maps](Attention-positions.png) began with centered preferences and specialized into horizontal, vertical and diagonal offsets. They display the positional term alone. In the proposed [global architecture](imaged-window/global_rope.py), each camera pixel still carries all 97 lights. Fixed rotary encoding of horizontal and vertical coordinates replaces the local bias tables. The two-block model has 197,744 trainable weights, compared with 198,528 in the local pixel model. A small CPU shape and query-chunk equivalence check passed. No global training, timing study or M3 run has been performed.
+The [learned position maps](Attention-positions.png) began with centered preferences and specialized into horizontal, vertical and diagonal offsets. They display the positional term alone. In the proposed [global architecture](imaged-window/global_rope.py), each camera pixel still carries all 97 lights. Fixed rotary encoding of horizontal and vertical coordinates replaces the local bias tables. The two-block model has 197,744 trainable weights, compared with 198,528 in the local pixel model. A small CPU shape and query-chunk equivalence check passed. At that point the global training and M3 comparisons were still pending.
 
 Main open questions remain how far spatial information should travel, whether depth improves the pixel model, and whether the network should compare light directions explicitly. The [next-run guide](MAC.md) lists controls and practical limits. Broad claims about microscope independence or ML novelty need additional real captures, seeds and matched comparisons. The simulator and the ordering of its light channels still encode the nominal acquisition.
+
+## 11. Continuation
+
+See the [coordinate and illumination studies](imaged-turn/SESSION.md), [sign experiment](imaged-quad/RESULTS.md), [frozen decoder study](imaged-probe/RESULTS.md) and [Mac global attention report](mac-report/attention-range.html). The [latest handoff](CONTINUE.md) puts the two branches of the research together.

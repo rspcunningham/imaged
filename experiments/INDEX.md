@@ -1,11 +1,22 @@
 # Experiment index
 
+**[Start here for the latest cloud and Mac handoff](CONTINUE.md)** · [Mac report](mac-report/attention-range.html) · [Pooling results](imaged-probe/RESULTS.md)
+
 [Session notebook](SESSION.md) · [Mac handoff](MAC.md) · [All figures](FIGURES.md)
 
 Each study links to its directory and any methods, design or narrative files. The original scripts have been preserved. Some expect archived data outside the branch.
 
 | Folder | Notes | Tables | Figures |
 |---|---|---:|---:|
+| [imaged-continuous](imaged-continuous/) | [METHODS.md](imaged-continuous/METHODS.md) · [RESULTS.md](imaged-continuous/RESULTS.md) | 19 | 14 |
+| [imaged-local-views](imaged-local-views/) | [METHODS.md](imaged-local-views/METHODS.md) · [RESULTS.md](imaged-local-views/RESULTS.md) | 23 | 16 |
+| [imaged-direction](imaged-direction/) | [METHODS.md](imaged-direction/METHODS.md) · [README.md](imaged-direction/README.md) · [RESULTS.md](imaged-direction/RESULTS.md) · [chart_notes.md](imaged-direction/chart_notes.md) | 32 | 18 |
+| [imaged-mixed](imaged-mixed/) | [PROPOSAL.md](imaged-mixed/PROPOSAL.md) · [README.md](imaged-mixed/README.md) · [RESULTS.md](imaged-mixed/RESULTS.md) | 34 | 18 |
+| [imaged-sampling-audit](imaged-sampling-audit/) |  | 1 | 1 |
+| [imaged-six](imaged-six/) | [README.md](imaged-six/README.md) · [RESULTS.md](imaged-six/RESULTS.md) · [tables.md](imaged-six/tables.md) | 21 | 22 |
+| [imaged-turn](imaged-turn/) | [README.md](imaged-turn/README.md) · [RESULTS.md](imaged-turn/RESULTS.md) · [SESSION.md](imaged-turn/SESSION.md) · [findings.md](imaged-turn/findings.md) | 31 | 15 |
+| [imaged-quad](imaged-quad/) | [README.md](imaged-quad/README.md) · [RESULTS.md](imaged-quad/RESULTS.md) | 35 | 7 |
+| [imaged-probe](imaged-probe/) | [README.md](imaged-probe/README.md) · [RESULTS.md](imaged-probe/RESULTS.md) | 61 | 3 |
 | [generated_images](generated_images/) |  | 0 | 1 |
 | [imaged-analysis](imaged-analysis/) | [README.md](imaged-analysis/README.md) | 46 | 2 |
 | [imaged-bf-df-literature](imaged-bf-df-literature/) | [README.md](imaged-bf-df-literature/README.md) | 1 | 0 |
@@ -49,6 +60,14 @@ Each study links to its directory and any methods, design or narrative files. Th
 [Paper plan](imaged-paper-plan.md) · [Prior art](imaged-prior-art.md) · [Held-out study](heldout-study.md) · [Bright and dark fields](imaged-bf-df-literature/README.md)
 
 ## Offline viewers
+
+- [imaged-continuous/out/compare.html](imaged-continuous/out/compare.html)
+- [imaged-direction/results/explore.html](imaged-direction/results/explore.html)
+- [imaged-local-views/out/compare.html](imaged-local-views/out/compare.html)
+- [imaged-mixed/results/compare.html](imaged-mixed/results/compare.html)
+- [imaged-six/results/Compare.html](imaged-six/results/Compare.html)
+- [imaged-turn/results/Compare.html](imaged-turn/results/Compare.html)
+- [mac-report/attention-range.html](mac-report/attention-range.html)
 
 - [Attention-viewer.html](Attention-viewer.html)
 - [July-chart-viewer.html](July-chart-viewer.html)

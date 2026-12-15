@@ -1,5 +1,7 @@
 # Imaging is learning — experimental record
 
+**[Start here for the latest cloud and Mac handoff](CONTINUE.md)** · [Mac report](mac-report/attention-range.html) · [Pooling results](imaged-probe/RESULTS.md)
+
 [Session notebook](SESSION.md) · [Mac setup and next run](MAC.md) · [All figures](FIGURES.md) · [All experiment folders](INDEX.md) · [Measurements](imaged-window/overview.csv)
 
 The question that connects these experiments is whether we can tell **detail supported by the measurements** from **detail introduced by the reconstruction**. In particular, can we recover the thinnest bars without inventing white borders around dark features?
@@ -12,7 +14,7 @@ The question that connects these experiments is whether we can tell **detail sup
 - [Translation test](Attention-grid.png) and [actual July crops](Attention-July-shifts.png) show which changes come from where the algorithm places its grid. Open [the interactive chart viewer](Attention-viewer.html) locally for arbitrary shifts, zoom and highlight controls. GitHub displays the HTML source.
 - [Pixel tokens](Attention-tokens.png), [attention neighborhoods](Attention-neighborhoods.png) and [learned offsets](Attention-positions.png) explain the architectures.
 - [Forward-model findings](imaged-summary/README.md) and [learned reconstruction methods](imaged-window/README.md) explain the two routes we explored.
-- [Global pixel transformer](imaged-window/global_rope.py) and [training entry point](imaged-window/train_global.py) are ready for the next experiment. Global attention has **no trained result** in this record.
+- [Global pixel transformer](imaged-window/global_rope.py) and [training entry point](imaged-window/train_global.py) document the initial setup. The [Mac study](mac-report/attention-range.html) reports training results and a later comparison of five models.
 
 ### Main findings
 
@@ -27,4 +29,4 @@ All results are exploratory. The repeated grid positions and illumination splits
 
 The branch starts from imaged commit `683f0ef2e269ab252b74e49aa83eedc7a52e2dfd`. The library and original essay figures remain in place. This folder preserves the research scripts, records, training histories, fitted network checkpoints, figure assets and offline viewers. It also includes the processed evaluation fields and frozen arrays used by the final comparison. The original acquisition archive stays with [imaged-data](https://huggingface.co/datasets/rspcunningham/imaged-data).
 
-Large intermediate reconstructions, raw capture directories, optimizer resumes, generated training banks, compiled libraries and duplicate ZIP deliveries are outside the branch. [Inventory of excluded workspace arrays, state and archives](excluded.csv) gives original filenames, lengths and SHA-256 digests. Some early scripts expect the original Linux directory layout and separate caches. Their saved scores and figures remain inspectable, and their original reproduction notes document the corresponding experiment. The historical notes may mention a standalone ZIP or a generated file that is absent from Git. [The Mac guide](MAC.md) supersedes those notes for the next experiment.
+Large intermediate reconstructions, raw capture directories, optimizer resumes, generated training banks, compiled libraries and duplicate ZIP deliveries are outside the branch. [Inventory of excluded workspace arrays, state and archives](excluded.csv) gives original filenames, lengths and SHA-256 digests. Some early scripts expect the original Linux directory layout and separate caches. Their saved scores and figures remain inspectable, and their original reproduction notes document the corresponding experiment. The historical notes may mention a standalone ZIP or a generated file that is absent from Git. [The Mac guide](MAC.md) supersedes those notes for the initial Mac setup. See [the continuation](CONTINUE.md) for later studies.
