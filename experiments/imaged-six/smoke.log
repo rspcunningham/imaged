@@ -1,0 +1,13 @@
+A 1 0.17 0.56327
+A 8 0.55 0.47236
+B 1 0.04 0.56492
+B 8 0.35 0.47357
+C 1 0.07 0.5631
+C 8 0.39 0.47217
+D 1 0.06 0.56224
+D 8 0.45 0.47307
+E 1 0.04 0.56282
+E 8 0.37 0.47332
+F 1 0.04 0.56322
+F 8 0.36 0.47389
+Verified initialization, pairing, target bytes, order, layouts, and six weights.

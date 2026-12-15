@@ -1,0 +1,16 @@
+100000 0 full forward max discrepancy 5.376338958473781e-07
+100000 1 full forward max discrepancy 4.631280898781398e-07
+100000 independent twin discrepancy 3.8743019104003906e-07
+modulation for candidate A and B [0.00554 0.     ]
+modulation for candidate A and B [0.      0.00554]
+100017 0 full forward max discrepancy 8.952617644997218e-07
+100017 1 full forward max discrepancy 8.952617644997218e-07
+100017 independent twin discrepancy 3.8743019104003906e-07
+modulation for candidate A and B [0.00454 0.     ]
+modulation for candidate A and B [0.      0.00454]
+100073 0 full forward max discrepancy 9.250640868874171e-07
+100073 1 full forward max discrepancy 8.952617644997218e-07
+100073 independent twin discrepancy 5.066394805908203e-07
+modulation for candidate A and B [0.00502 0.     ]
+modulation for candidate A and B [0.      0.00502]
+128 evaluation pairs passed

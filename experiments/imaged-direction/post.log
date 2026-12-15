@@ -1,0 +1,19 @@
+  stage    total     early     late  early_swapped_rmse  late_swapped_rmse
+ frozen 0.000054 -0.000003 0.000057            0.106093           0.106097
+trained 0.000165  0.000006 0.000159            0.061846           0.061864
+                        finest_intensity_rmse  whole_amplitude_rmse  halo_percent
+        model stage                                                              
+rings   alt   original                0.34204               0.06587       6.75528
+              pairs                   0.48277               0.08872      15.03441
+        point original                0.33918               0.06987       7.94199
+              pairs                   0.50970               0.09469      25.92073
+spirals alt   original                0.34747               0.05819      11.63395
+              pairs                   0.46517               0.08353      14.75101
+        point original                0.34570               0.06176      19.62519
+              pairs                   0.48672               0.08906      23.50955
+            rim  bf_strength     stage
+model                                 
+point  16.47628      0.06539  original
+alt    12.32113      0.06722  original
+point  38.59997      0.10823     pairs
+alt    36.47616      0.14600     pairs

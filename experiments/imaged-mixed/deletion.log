@@ -1,0 +1,19 @@
+Reproduced all eight first-setup deletion effects
+                     brightening  reversals   n
+layout  axis model                             
+rings   X    alt0       0.339071          0  24
+             alt4       0.365002          0  24
+             point0     0.344107          0  24
+             point4     0.402081          0  24
+        Y    alt0       0.329355          0  24
+             alt4      -0.024136         14  24
+             point0     0.340392          0  24
+             point4    -0.090888         22  24
+spirals X    alt0       0.572026          0   8
+             alt4       0.576033          0   8
+             point0     0.455116          0   8
+             point4     0.585126          0   8
+        Y    alt0       0.539920          0   8
+             alt4       0.366207          2   8
+             point0     0.421742          0   8
+             point4     0.087930          3   8

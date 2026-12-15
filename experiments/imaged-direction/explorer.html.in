@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same images, two objects · ImAGeD</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(14px,3.8vw,52px);max-width:1490px;font:16px/1.45 system-ui,sans-serif;color:#102e43}
+b{color:#00695f}p,h1,h2{margin:0 0 10px}h1{font-size:clamp(29px,3vw,42px);letter-spacing:-.04em;line-height:1.12}
+h2{font-size:18px;letter-spacing:-.015em}p,small{color:#466279}header{padding-bottom:13px;border-bottom:1px solid #cbdbe5}
+header>b{display:block;font-size:12px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:11px}
+section{margin:23px 0}button{padding:9px 14px;color:#12334a;background:white;border:1px solid #b8cbd7;border-radius:7px;cursor:pointer;font:600 14px system-ui}
+button[aria-pressed=true]{background:#112f46;border-color:#112f46;color:white}button:hover{box-shadow:0 0 0 2px #66a698}
+nav,.top,.control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{justify-content:space-between;margin:24px 0 15px}
+.top{background:#f0f6f8;padding:20px;gap:30px;border-radius:6px}
+aside{flex:1;min-width:240px}.control{margin-bottom:10px}
+input{width:100%;accent-color:#126957;cursor:pointer}
+canvas{display:block;width:100%;image-rendering:pixelated;background:#d8e1e6}
+#layout{image-rendering:auto;background:transparent}
+figure{margin:0;width:185px}figcaption{margin-bottom:10px;font-size:15px;font-weight:650}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}.grid article{min-width:0}
+.grid h2{font-size:clamp(14px,1.3vw,20px);border-left:4px solid var(--color);color:var(--color);padding-left:9px;margin-bottom:12px}
+output{font-variant-numeric:tabular-nums;font-size:14px;color:#37586b;display:block;margin-top:10px}
+#note{font-size:14px;margin-top:14px}
+footer{margin-top:24px;padding-top:15px;border-top:1px solid #d3dfe4;font-size:14px;max-width:1100px}
+@media(max-width:920px){.grid{grid-template-columns:repeat(3,1fr)}figure{width:154px}}
+@media(max-width:660px){.grid{grid-template-columns:repeat(2,1fr)}figure{width:42%}.top{gap:14px;padding:14px}}
+</style>
+<header><b>ImAGeD &nbsp; / &nbsp; Direction experiment</b><h1>Same images, two objects</h1>
+<p>Switch between A and B. Every camera image stays fixed. The two objects differ in their finest stripes, and some images are assigned to different lights.</p></header>
+<section class="top">
+<figure><figcaption>One camera image</figcaption><canvas width="24" height="24" id="raw"></canvas></figure>
+<figure><figcaption>Assigned light</figcaption><canvas width="430" height="430" id="layout"></canvas></figure>
+<aside>
+<div class="control"><h2 id="label"></h2></div>
+<input type="range" min="1" max="97" id="index" aria-label="Camera image">
+<div class="control"><button id="prev">← Previous</button><button id="next">Next →</button><button id="reset">Example</button></div>
+<p id="assignment"></p><small>The top image is contrast-stretched to show faint variation. Each dot represents a light. The circle marks the chosen light’s distance from the centre.</small>
+</aside></section>
+<nav><h2>What each model recovers</h2><div class="control"><button id="a">Object A</button><button id="b">Object B</button><button id="d">A − B</button></div></nav>
+<div id="cards" class="grid"></div>
+<p id="note"></p>
+<footer><p>“Frozen” means trained on 2,048 ordinary simulated scenes. “With pairs” means a separate copy received 2,048 additional updates on 4,096 new synthetic pairs. This is the first held-out pair. Both objects were excluded from training.</p>
+<p>All reconstructions use all 97 images. The top slider inspects individual camera frames. Changing it never removes data. Each reconstruction shows the middle 48 × 48 object pixels, covering the middle 12 × 12 camera pixels.</p></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('data').textContent);
+let mode=0, idx=data.idx;
+const labels=['Ground truth','1×1 frozen','Alternating frozen','1×1 with pairs','Alternating with pairs'];
+const cards=data.models.map((t,i)=>{
+ const box=document.createElement('article'),cap=document.createElement('h2'),cv=document.createElement('canvas'),score=document.createElement('output');
+ cv.width=cv.height=48;cap.textContent=labels[i];box.style.setProperty('--color',['#344f62','#245794','#007568','#245794','#007568'][i]);
+ box.append(cap,cv,score);el('cards').appendChild(box);return {cv,score};
+});
+function draw(canvas,arr,a,b,diff=false){
+ const c=canvas.getContext('2d'),img=c.createImageData(canvas.width,canvas.height);
+ for(let i=0;i<arr.length;i++){
+   const v=Math.min(1,Math.max(0,(arr[i]-a)/(b-a))),r=2*Math.abs(v-.5);
+   const color=v<.5?[31,94,156]:[165,31,46];
+   for(let j=0;j<3;j++)img.data[4*i+j]=Math.round(diff?250*(1-r)+r*color[j]:v*255);
+   img.data[i*4+3]=255;
+ }
+ c.putImageData(img,0,0);
+}
+function update(){
+ const raw=data.frames[idx],lo=Math.min(...raw),hi=Math.max(...raw);
+ draw(el('raw'),raw,hi-lo>1e-6?lo:0,hi-lo>1e-6?hi:0.4);
+ el('index').value=idx+1;el('label').textContent='Capture '+(idx+1)+' of 97';
+ const c=el('layout').getContext('2d');c.clearRect(0,0,430,430);
+ function dot(x,y,r,color,fill=true){
+    c.beginPath();c.arc(215+700*x,215+700*y,r,0,2*Math.PI);
+    c.lineWidth=2;if(fill){c.fillStyle=color;c.fill()}else{c.strokeStyle=color;c.stroke()}
+ }
+ const k=data.k[0][idx],other=data.k[1][idx];
+ dot(0,0,700*Math.hypot(...k),'#afbec9',false);
+ for (const [x,y] of data.k[0])dot(x,y,5,'#a6b9c8');
+ for(const j of (mode===2?[0,1]:[mode])){
+   const [x,y]=data.k[j][idx],color=j?'#007568':'#245794'; c.strokeStyle=color;c.lineWidth=4;
+   c.beginPath();c.moveTo(215,215);c.lineTo(215+700*x,215+700*y);c.stroke();dot(x,y,13,color);
+ }
+ el('assignment').textContent=((k[0]===other[0]&&k[1]===other[1])?'This assignment stays fixed. ':'This assignment changes. ')+
+    'A ('+k.map(v=>v.toFixed(3)).join(', ')+') · B ('+other.map(v=>v.toFixed(3)).join(', ')+') cycles per camera pixel.';
+ ['a','b','d'].forEach((id,i)=>el(id).setAttribute('aria-pressed',i===mode));
+ const z=data.models.map(t=>mode===2?t[0].map((v,i)=>v-t[1][i]):t[mode]);
+ cards.forEach(({cv,score},j)=>{
+   draw(cv,z[j],mode===2?-.27:.1,mode===2?.27:.94,mode===2);
+   const err=Math.sqrt(z[j].reduce((s,x,i)=>s+(x-z[0][i])**2,0)/z[0].length);
+   score.textContent=j?'RMSE '+err.toFixed(4):'Reference';
+ });
+ el('note').textContent=mode===2?'White indicates no change. Blue and red show the signed A − B difference. RMSE compares each difference with the true difference.':'Every panel uses the same amplitude scale. RMSE measures reconstruction error on this one crop. Lower is better.';
+}
+el('index').oninput=e=>{idx=Number(e.target.value)-1;update()};
+el('prev').onclick=()=>{idx=(idx+96)%97;update()};el('next').onclick=()=>{idx=(idx+1)%97;update()};
+el('reset').onclick=()=>{idx=data.idx;update()};
+['a','b','d'].forEach((id,j)=>el(id).onclick=()=>{mode=j;update()});
+update();
+</script></html>

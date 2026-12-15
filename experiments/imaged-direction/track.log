@@ -1,0 +1,16 @@
+alt rmse 0.129730 swapped 0.129739 skill 0.0002 gain 0.0002 accuracy 0.5156 pair 0.5312
+{'model': 'alt', 'step': 1000, 'rmse': np.float64(0.12972993353457343), 'gain': np.float64(0.00018016725889409972), 'skill': np.float64(0.0001654762528449094), 'correct': np.float64(0.515625), 'paired': np.float64(0.53125), 'chart': 0.4749540123030559, 'shuffle': 0.474734760235919, 'halo': 6.118504599948582}
+point rmse 0.114215 swapped 0.114219 skill 0.0001 gain 0.0001 accuracy 0.5000 pair 0.5938
+{'model': 'point', 'step': 10000, 'rmse': np.float64(0.11421460537357567), 'gain': np.float64(7.693801570745964e-05), 'skill': np.float64(0.00011049487854986051), 'correct': np.float64(0.5), 'paired': np.float64(0.59375), 'chart': 0.3951772004677173, 'shuffle': 0.39529863294778417, 'halo': 0.8084237965055641}
+local rmse 0.100798 swapped 0.100814 skill 0.0004 gain 0.0002 accuracy 0.5000 pair 0.7812
+{'model': 'local', 'step': 10000, 'rmse': np.float64(0.10079831551347712), 'gain': np.float64(0.00023200409415365643), 'skill': np.float64(0.000371957287068847), 'correct': np.float64(0.5), 'paired': np.float64(0.78125), 'chart': 0.3781817915775769, 'shuffle': 0.38018117362774384, 'halo': 1.2508520240325893}
+alt rmse 0.111508 swapped 0.111514 skill -0.0003 gain 0.0001 accuracy 0.4844 pair 0.6562
+{'model': 'alt', 'step': 3000, 'rmse': np.float64(0.1115077041658155), 'gain': np.float64(0.00010346490182422523), 'skill': np.float64(-0.00027521766792548696), 'correct': np.float64(0.484375), 'paired': np.float64(0.65625), 'chart': 0.4596195521886876, 'shuffle': 0.4547914572057606, 'halo': 2.0201479613622952}
+alt rmse 0.132600 swapped 0.132562 skill -0.0016 gain -0.0007 accuracy 0.4844 pair 0.0625
+{'model': 'alt', 'step': 5000, 'rmse': np.float64(0.13260004408389603), 'gain': np.float64(-0.0007448217618309092), 'skill': np.float64(-0.0016019386002759095), 'correct': np.float64(0.484375), 'paired': np.float64(0.0625), 'chart': 0.4258986430008679, 'shuffle': 0.4278236472453498, 'halo': 0.4908721843013497}
+alt rmse 0.122624 swapped 0.122626 skill 0.0000 gain 0.0000 accuracy 0.5000 pair 0.5625
+{'model': 'alt', 'step': 7000, 'rmse': np.float64(0.1226243700484758), 'gain': np.float64(2.732698424225551e-05), 'skill': np.float64(2.1120162811860688e-05), 'correct': np.float64(0.5), 'paired': np.float64(0.5625), 'chart': 0.4157901238738303, 'shuffle': 0.4107430016270751, 'halo': 0.22862349984666963}
+alt rmse 0.110313 swapped 0.110315 skill 0.0000 gain 0.0000 accuracy 0.5000 pair 0.5000
+{'model': 'alt', 'step': 9000, 'rmse': np.float64(0.11031272970873886), 'gain': np.float64(4.2520669635275276e-05), 'skill': np.float64(4.3295617669913966e-05), 'correct': np.float64(0.5), 'paired': np.float64(0.5), 'chart': 0.39449703704902694, 'shuffle': 0.3934490212115621, 'halo': 2.0622639842021506}
+alt rmse 0.110402 swapped 0.110401 skill -0.0000 gain -0.0000 accuracy 0.5000 pair 0.5312
+{'model': 'alt', 'step': 10000, 'rmse': np.float64(0.11040166059205234), 'gain': np.float64(-5.115011188496622e-06), 'skill': np.float64(-4.284450358582603e-05), 'correct': np.float64(0.5), 'paired': np.float64(0.53125), 'chart': 0.3970238097365658, 'shuffle': 0.3966744204363856, 'halo': -0.23753576978507995}

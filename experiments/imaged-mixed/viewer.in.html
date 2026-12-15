@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed training · ImAGeD</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1720px;color:#112e43;font:16px/1.5 system-ui,sans-serif;padding:clamp(14px,3vw,50px)}
+h1{font-size:clamp(25px,2.4vw,39px);letter-spacing:-.045em;line-height:1.12;margin:7px 0 14px}
+b{font-size:12px;letter-spacing:.14em;color:#00685e;text-transform:uppercase}
+p{color:#435f75;margin:5px 0 13px}button,select{border:1px solid #c2d1de;background:white;border-radius:6px;font:600 14px system-ui;color:#183649;padding:9px 13px;cursor:pointer}
+button:hover,select:hover{background:#eef7f8}
+button[aria-pressed=true]{background:#173950;border-color:#173950;color:white}
+nav,.where,.options{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+nav{border-top:1px solid #dee6ed;justify-content:space-between;padding:18px 0}
+#main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:19px 0}
+canvas{width:100%;display:block;background:#e4edf1}
+h3{border-left:5px solid var(--c);padding-left:8px;color:var(--c);margin:0;min-height:1.5em;line-height:1.2;font-size:clamp(15px,1.28vw,21px)}
+article small{display:block;color:#3c5c73;font-variant-numeric:tabular-nums;font-size:clamp(12px,1vw,15px);margin:4px 0 10px;min-height:1.5em}
+footer{border-top:1px solid #dee6ed;padding:11px 0;margin-top:24px;font-size:14px}
+#status{font-weight:550;font-size:15px}
+#scale{margin-left:10px}
+[hidden]{display:none!important}
+@media(max-width:1050px){#main{grid-template-columns:repeat(3,minmax(0,1fr))}h3{min-height:2.4em}article small{min-height:2.7em}}
+@media(max-width:630px){#main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><b>ImAGeD &nbsp; / &nbsp; Mixed training</b><h1>What does the difference loss change?</h1>
+<p>Every model trained on the same ordinary images and twin pairs. Within each architecture, only the extra penalty for an inaccurate A − B difference changes.</p></header>
+<nav><div class="where" id="choose"></div>
+<div id="which" class="where"><button id="prev" aria-label="Previous pair">←</button><select id="pair" aria-label="Test pair"></select><button id="next" aria-label="Next pair">→</button></div></nav>
+<div id="pairOpts" class="options"><button id="a">Object A</button><button id="b">Object B</button><button id="d">A − B</button>
+<select id="scale" aria-label="Difference display gain"><option value="1">True scale</option><option value="5">5× difference</option><option value="20">20× difference</option><option value="100">100× difference</option></select></div>
+<div id="chartOpts" class="options" hidden><button id="full">Full chart</button><button id="bars">Finest bars</button><button id="edge">Square edge</button>
+<select id="limits" aria-label="Intensity ceiling"><option value="0">Standard limits</option><option value="1">1× white</option><option value="1.7">1.7× white</option><option value="3">3× white</option></select></div>
+<section id="main"></section>
+<p id="status" aria-live="polite">Preparing images…</p>
+<footer><p>All 128 pairs are held out. The 97 camera images are identical within each pair. Only the light assignments differ. Each percentage compares the predicted change with the true change for the selected pair, projected onto the true A − B pattern.</p>
+<p>Ring 3 is excluded from the physical and reference ring data. July has no exact high-resolution reference. Scores use the original floating-point values. Chart previews use 8-bit amplitude and all five panels share a common display scale. This file runs offline.</p></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('data').textContent);
+const labels=['Ground truth','1×1','1×1 + difference','Alternating','Alternating + difference'],col=['#49667a','#566d83','#1262a5','#60736f','#007568'];
+const cards=labels.map((s,i)=>{
+ const box=document.createElement('article'),title=document.createElement('h3'),img=document.createElement('canvas'),score=document.createElement('small');
+ title.textContent=s;img.setAttribute('aria-label',s);box.style.setProperty('--c',col[i]);box.append(title,score,img);el('main').appendChild(box);return {title,img,score}
+});
+let page=0,index=0,kind='d',region='full',version=0,showing=null;
+const pages=['Pairs',...data.charts.map(x=>x.label)].map((label,i)=>{
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>load(i,index);el('choose').appendChild(b);return b
+});
+data.pairs.forEach((_,j)=>{const q=document.createElement('option');q.textContent='Pair '+String(j+1).padStart(3,'0')+' / 128';q.value=j;el('pair').appendChild(q)});
+async function inflate(src){
+ const s=Uint8Array.from(atob(src),c=>c.charCodeAt(0));
+ const stream=new Blob([s]).stream().pipeThrough(new DecompressionStream('deflate'));
+ return new Response(stream).arrayBuffer()
+}
+function pixelated(cv,w,h,mapper){
+ cv.width=w;cv.height=h;const c=cv.getContext('2d'),img=c.createImageData(w,h);
+ for(let j=0;j<w*h;j++){
+   const rgb=mapper(j),u=4*j;
+   if(typeof rgb==='number'){img.data[u]=img.data[u+1]=img.data[u+2]=rgb}
+   else for(let i=0;i<3;i++)img.data[u+i]=rgb[i];
+   img.data[u+3]=255;
+ }
+ c.putImageData(img,0,0)
+}
+function displayPair(){
+ const z=showing.frames,gain=Number(el('scale').value);
+ el('scale').hidden=kind!=='d';
+ for (const key of ['a','b','d'])el(key).setAttribute('aria-pressed',key===kind);
+ cards.forEach(({title,score,img},i)=>{
+   title.textContent=labels[i];score.textContent=showing.scores[i];
+   pixelated(img,48,48,j=>{
+    const u=(2*i)*2304+j, a=z[u], b=z[u+2304];
+    if(kind!=='d')return ((kind==='a'?a:b)-.10)*255/.84;
+    const val=(a-b)*gain/.27,r=Math.min(1,Math.abs(val));
+    const rgb=val<0?[31,94,156]:[165,31,46];
+    return rgb.map(v=>249*(1-r)+r*v)
+   });
+ });
+ el('status').textContent=kind==='d'?'White indicates zero change. Blue and red mark opposite signs. Display gain is '+gain+'× across all panels. High gain clips large values.':'Both objects use a fixed amplitude scale. Choose A − B to isolate the recovered change.'
+}
+function displayChart(){
+ const s=showing, real=s.real;
+ for (const key of ['full','bars','edge'])el(key).setAttribute('aria-pressed',key===region);
+ const boxes=region==='full'?[[0,0,1,1]]:region==='bars'?(real?[[94/240,215/325,30/240,18/325]]:[341,470].map(y=>[460/576,(y-32)/576,64/576,64/576])):(real?[[33/240,87/325,52/240,32/325]]:[[14/576,35/576,116/576,71/576]]);
+ const hi=Number(el('limits').value)||(region==='full'&&real?1.30:1.70);
+ cards.forEach(({title,img,score},i)=>{
+    title.textContent=i===0&&real?'Centre LED':labels[i];score.textContent=s.scores[i];
+    const [w,h,z]=s.frames[i],r=document.createElement('canvas');
+    pixelated(r,w,h,j=>4*z[j]*z[j]/(255*hi));
+    const ww=Math.round(boxes[0][2]*(real?960:576)),hh=Math.round(boxes[0][3]*(real?1300:576));
+    const factor=region==='full'?1:Math.max(1,Math.floor(600/(boxes.length*ww)));
+    img.width=ww*factor*boxes.length;img.height=hh*factor;
+    const c=img.getContext('2d');c.imageSmoothingEnabled=real&&i===0;
+    boxes.forEach(([x,y,a,b],j)=>c.drawImage(r,x*w,y*h,a*w,b*h,j*ww*factor,0,ww*factor,hh*factor))
+ });
+ el('status').textContent=real?'July uses frozen models. Contrast measures the finest stripe frequency and can include displaced stripes.':'Error is intensity RMSE at the finest bars. Rim measures excess brightness at plain edges. The synthetic fine-bar view places the two orientations side by side.'
+}
+function paint(){if(!showing)return;if(page)displayChart();else displayPair()}
+async function load(p,i){
+ const n=++version; page=p;index=(i+128)%128; showing=null;el('pair').value=String(index);
+ el('which').hidden=el('pairOpts').hidden=page!==0;el('chartOpts').hidden=page===0;
+ pages.forEach((b,j)=>b.setAttribute('aria-pressed',j===page));
+ const d=p?data.charts[p-1]:data.pairs[index];
+ const frames=p?await Promise.all(d.imgs.map(async([w,h,s])=>[w,h,new Uint8Array(await inflate(s))])):new Float32Array(await inflate(d.values));
+ if(n!==version)return;
+ showing={real:d.real,scores:d.scores,frames};paint();
+}
+for(const k of ['a','b','d'])el(k).onclick=()=>{kind=k;paint()};
+for(const k of ['full','bars','edge'])el(k).onclick=()=>{region=k;paint()};
+el('scale').onchange=paint;el('limits').onchange=paint;
+el('pair').onchange=e=>load(0,Number(e.target.value));
+el('prev').onclick=()=>load(0,index-1);el('next').onclick=()=>load(0,index+1);
+load(0,0);
+</script></html>

@@ -1,0 +1,5 @@
+blind rmse 0.059048 swapped 0.059048 skill 0.0000 gain 0.0000 accuracy 0.5000 pair 0.5000
+calibrated rmse 0.000000 swapped 0.118095 skill 1.0000 gain 1.0000 accuracy 1.0000 pair 1.0000
+point rmse 0.110427 swapped 0.110437 skill 0.0003 gain 0.0002 accuracy 0.5000 pair 0.7344
+local rmse 0.098252 swapped 0.098281 skill 0.0007 gain 0.0004 accuracy 0.5078 pair 0.8594
+alt rmse 0.106094 swapped 0.106098 skill 0.0001 gain 0.0001 accuracy 0.5039 pair 0.6094

@@ -1,0 +1,19 @@
+{
+  "input_sha256": "0a4c83138a2dd85b405ccd53130f80d3517379131b31718b091b4c590bc55391",
+  "steps": 2048,
+  "seed": 758032,
+  "parameters": {
+    "point": 104984,
+    "alt": 109412
+  },
+  "source": {
+    "point": "c62552ea30abc775b3a7be7b2bbb2c3136916febe631be80a2fb777110235a48",
+    "alt": "bc1165accc90d85e9739cd03660f50158ed7a74d436ac9871e45299c2d6597a5"
+  },
+  "weights": {
+    "point0": "9f38331e4ac5bc86680bb094810ad69d38490ddd53554435bbb520b5c7842dde",
+    "point4": "ef59097f734200eb26a6dd57f30d106cc64d25a67f0b7e6c4efde7ac5aa1e01e",
+    "alt0": "4005132ed0c0cb6f92b4bcfc528a4535643a3970b62f36f6f026de38c557a086",
+    "alt4": "e5a3b3daad8f64b17e5a78d9427b9d03430fd804bf19356f3bd52a3e37ba9689"
+  }
+}

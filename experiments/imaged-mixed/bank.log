@@ -1,0 +1,117 @@
+start Tue Dec 15 13:29:28 2026
+1 1.4
+2 1.4
+3 1.4
+128 15.4
+256 28.5
+384 41.2
+512 56.8
+640 70.7
+768 84.1
+896 97.4
+1024 111.6
+1152 124.3
+1280 137.3
+1408 150.0
+1536 163.9
+1664 175.8
+1792 188.3
+1920 200.9
+2048 213.5
+ready Tue Dec 15 13:33:01 2026
+command 2048 Tue Dec 15 13:33:01 2026
+Verified difference-loss scale, common/difference decomposition, gradients.
+point0 1 seconds 0.1 ordinary 0.04254 pair 0.15889 difference 0.12695
+point4 1 seconds 0.1 ordinary 0.04254 pair 0.15889 difference 0.12695
+alt4 1 seconds 0.4 ordinary 0.04326 pair 0.13750 difference 0.12695
+alt0 1 seconds 0.4 ordinary 0.04326 pair 0.13750 difference 0.12695
+point0 16 seconds 3.1 ordinary 0.07288 pair 0.09450 difference 0.11870
+point4 16 seconds 3.2 ordinary 0.07286 pair 0.09441 difference 0.11869
+alt0 16 seconds 3.2 ordinary 0.07345 pair 0.08791 difference 0.11867
+alt4 16 seconds 3.4 ordinary 0.07345 pair 0.08788 difference 0.11866
+point0 64 seconds 11.4 ordinary 0.07536 pair 0.08449 difference 0.11665
+alt0 64 seconds 11.6 ordinary 0.07492 pair 0.08003 difference 0.11666
+point4 64 seconds 11.7 ordinary 0.07536 pair 0.08449 difference 0.11665
+alt4 64 seconds 11.8 ordinary 0.07492 pair 0.08003 difference 0.11667
+point0 128 seconds 24.2 ordinary 0.06912 pair 0.07505 difference 0.11733
+alt0 128 seconds 24.4 ordinary 0.06958 pair 0.07167 difference 0.11732
+point4 128 seconds 24.7 ordinary 0.06915 pair 0.07510 difference 0.11728
+alt4 128 seconds 24.9 ordinary 0.06960 pair 0.07165 difference 0.11732
+point0 256 seconds 50.6 ordinary 0.07181 pair 0.07215 difference 0.11880
+alt0 256 seconds 50.7 ordinary 0.07140 pair 0.07097 difference 0.11881
+point4 256 seconds 50.8 ordinary 0.07184 pair 0.07447 difference 0.11756
+alt4 256 seconds 50.9 ordinary 0.07132 pair 0.07092 difference 0.11880
+point4 384 seconds 75.6 ordinary 0.06958 pair 0.08854 difference 0.10061
+alt4 384 seconds 75.7 ordinary 0.06754 pair 0.06788 difference 0.11621
+point0 384 seconds 76.1 ordinary 0.06796 pair 0.06793 difference 0.11627
+alt0 384 seconds 76.2 ordinary 0.06747 pair 0.06772 difference 0.11626
+point0 512 seconds 101.1 ordinary 0.07191 pair 0.06791 difference 0.11821
+point4 512 seconds 101.1 ordinary 0.08082 pair 0.07592 difference 0.06342
+point0 validation 512 gain 0.0001 skill 0.0000 closest 0.4844
+alt0 512 seconds 101.4 ordinary 0.07128 pair 0.06750 difference 0.11819
+point4 validation 512 gain 0.6826 skill 0.7813 closest 0.9844
+alt4 512 seconds 101.6 ordinary 0.07153 pair 0.06857 difference 0.11762
+alt0 validation 512 gain 0.0002 skill 0.0001 closest 0.5000
+alt4 validation 512 gain 0.0347 skill 0.0448 closest 0.5000
+point0 640 seconds 125.6 ordinary 0.06569 pair 0.06617 difference 0.11693
+alt0 640 seconds 125.7 ordinary 0.06549 pair 0.06590 difference 0.11693
+point4 640 seconds 126.6 ordinary 0.07340 pair 0.06008 difference 0.04753
+alt4 640 seconds 126.7 ordinary 0.07025 pair 0.07803 difference 0.09044
+point0 768 seconds 147.7 ordinary 0.06555 pair 0.06491 difference 0.11717
+alt0 768 seconds 147.9 ordinary 0.06554 pair 0.06489 difference 0.11717
+point4 768 seconds 149.8 ordinary 0.07079 pair 0.04947 difference 0.04051
+alt4 768 seconds 149.9 ordinary 0.07231 pair 0.05986 difference 0.05121
+point0 896 seconds 171.2 ordinary 0.06660 pair 0.06596 difference 0.11870
+alt0 896 seconds 171.3 ordinary 0.06610 pair 0.06607 difference 0.11870
+point4 896 seconds 174.2 ordinary 0.07289 pair 0.04683 difference 0.03860
+alt4 896 seconds 174.4 ordinary 0.07274 pair 0.05203 difference 0.04402
+point0 1024 seconds 195.6 ordinary 0.07428 pair 0.06508 difference 0.11709
+point0 validation 1024 gain -0.0000 skill -0.0005 closest 0.5000
+alt0 1024 seconds 195.9 ordinary 0.07364 pair 0.06478 difference 0.11709
+alt0 validation 1024 gain 0.0002 skill -0.0001 closest 0.5000
+point4 1024 seconds 198.5 ordinary 0.07891 pair 0.04089 difference 0.03581
+point4 validation 1024 gain 1.0029 skill 0.9168 closest 1.0000
+alt4 1024 seconds 198.8 ordinary 0.07896 pair 0.04491 difference 0.04065
+alt4 validation 1024 gain 0.9716 skill 0.9056 closest 1.0000
+point0 1152 seconds 220.6 ordinary 0.07173 pair 0.06512 difference 0.11841
+alt0 1152 seconds 220.7 ordinary 0.07163 pair 0.06520 difference 0.11842
+point4 1152 seconds 224.5 ordinary 0.07682 pair 0.03874 difference 0.03327
+alt4 1152 seconds 224.7 ordinary 0.07642 pair 0.04077 difference 0.03642
+point0 1280 seconds 245.0 ordinary 0.07009 pair 0.06492 difference 0.11894
+alt0 1280 seconds 245.2 ordinary 0.06964 pair 0.06514 difference 0.11893
+point4 1280 seconds 249.6 ordinary 0.07480 pair 0.03694 difference 0.03151
+alt4 1280 seconds 249.7 ordinary 0.07430 pair 0.03800 difference 0.03362
+point0 1408 seconds 271.0 ordinary 0.06862 pair 0.06449 difference 0.11831
+alt0 1408 seconds 271.2 ordinary 0.06837 pair 0.06447 difference 0.11830
+point4 1408 seconds 275.9 ordinary 0.07344 pair 0.03597 difference 0.03190
+alt4 1408 seconds 276.0 ordinary 0.07305 pair 0.03703 difference 0.03374
+point0 1536 seconds 296.5 ordinary 0.06812 pair 0.06387 difference 0.11791
+point0 validation 1536 gain 0.0001 skill 0.0001 closest 0.5000
+alt0 1536 seconds 296.8 ordinary 0.06803 pair 0.06374 difference 0.11791
+alt0 validation 1536 gain 0.0001 skill 0.0000 closest 0.4844
+point4 1536 seconds 301.5 ordinary 0.07386 pair 0.03429 difference 0.03050
+point4 validation 1536 gain 1.0091 skill 0.9406 closest 1.0000
+alt4 1536 seconds 301.9 ordinary 0.07375 pair 0.03443 difference 0.03200
+alt4 validation 1536 gain 1.0117 skill 0.9303 closest 1.0000
+point0 1664 seconds 322.5 ordinary 0.06603 pair 0.06278 difference 0.11660
+alt0 1664 seconds 322.6 ordinary 0.06618 pair 0.06267 difference 0.11660
+point4 1664 seconds 329.3 ordinary 0.07055 pair 0.03142 difference 0.02849
+alt4 1664 seconds 329.4 ordinary 0.06917 pair 0.03290 difference 0.03032
+point0 1792 seconds 348.5 ordinary 0.06484 pair 0.06396 difference 0.11880
+alt0 1792 seconds 348.7 ordinary 0.06467 pair 0.06388 difference 0.11879
+point4 1792 seconds 356.5 ordinary 0.07042 pair 0.03189 difference 0.02819
+alt4 1792 seconds 356.7 ordinary 0.06897 pair 0.03226 difference 0.02934
+point0 1920 seconds 373.8 ordinary 0.06491 pair 0.06283 difference 0.11674
+alt0 1920 seconds 373.9 ordinary 0.06471 pair 0.06278 difference 0.11674
+point4 1920 seconds 382.0 ordinary 0.06915 pair 0.03179 difference 0.02926
+alt4 1920 seconds 382.2 ordinary 0.06830 pair 0.03265 difference 0.03040
+point0 2048 seconds 399.8 ordinary 0.06657 pair 0.06303 difference 0.11727
+point0 validation 2048 gain 0.0001 skill 0.0000 closest 0.5000
+alt0 2048 seconds 400.2 ordinary 0.06699 pair 0.06301 difference 0.11727
+alt0 validation 2048 gain 0.0001 skill 0.0000 closest 0.5156
+point4 2048 seconds 409.7 ordinary 0.07238 pair 0.03143 difference 0.02784
+point4 validation 2048 gain 0.9847 skill 0.9461 closest 1.0000
+alt4 2048 seconds 410.0 ordinary 0.07119 pair 0.03188 difference 0.02954
+alt4 validation 2048 gain 0.9652 skill 0.9420 closest 1.0000
+matched training complete {'input_sha256': '0a4c83138a2dd85b405ccd53130f80d3517379131b31718b091b4c590bc55391', 'steps': 2048, 'seed': 758032, 'parameters': {'point': 104984, 'alt': 109412}, 'source': {'point': 'c62552ea30abc775b3a7be7b2bbb2c3136916febe631be80a2fb777110235a48', 'alt': 'bc1165accc90d85e9739cd03660f50158ed7a74d436ac9871e45299c2d6597a5'}, 'weights': {'point0': '9f38331e4ac5bc86680bb094810ad69d38490ddd53554435bbb520b5c7842dde', 'point4': 'ef59097f734200eb26a6dd57f30d106cc64d25a67f0b7e6c4efde7ac5aa1e01e', 'alt0': '4005132ed0c0cb6f92b4bcfc528a4535643a3970b62f36f6f026de38c557a086', 'alt4': 'e5a3b3daad8f64b17e5a78d9427b9d03430fd804bf19356f3bd52a3e37ba9689'}}
+finished 0 Tue Dec 15 13:39:53 2026

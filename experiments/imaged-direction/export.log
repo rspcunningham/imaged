@@ -1,0 +1,9 @@
+intensity (128, 97, 24, 24) float32
+kxy (128, 2, 97, 2) float32
+amplitude (128, 2, 48, 48) float32
+seed (128,) int64
+cutoff (128,) float64
+background (128, 97) float64
+reference_k (128, 2, 2) float64
+detail_k (128, 2, 2) float64
+/workspace/imaged-direction/results/direction-128.npz 2612158 5039e85089127105f0cc02c8358b057829b90af1ef491c7dcf79825a85c7f94f

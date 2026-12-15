@@ -1,0 +1,11 @@
+{
+  "arm": "B",
+  "steps": 6144,
+  "seed": 481903,
+  "init": "7455b58b65efb958dc5b0c58badc5e44950de14e5afcd9d266bde8e69e35601a",
+  "parameters": 104984,
+  "targets": "5fc8413030dee6265b24ff9b8b569052bd06e6550c70d96e2298096cf905c1f4",
+  "order": "8a5ea472933ddb28ae7636dc3d4ca97ebce718c92242d82f947cc22f20804d65",
+  "lights": "09caa405b5a388ef88a748652ec20df8354cfa5cce9d01539b3c7dab1d725811",
+  "weights": "e13a3e9abd0d4cad81f782ea848ff4c91d2acffa343205ca8706ecd4775e0e94"
+}

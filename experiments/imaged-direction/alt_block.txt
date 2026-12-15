@@ -1,0 +1,36 @@
+class AlternatingBlock(nn.Module):
+    """Spatial self-attention, then light self-attention. Each illumination keeps its own stream."""
+    def __init__(self):
+        super().__init__()
+        self.qkv=nn.Linear(4,12)
+        d=torch.arange(-1,2,dtype=torch.float32).square()
+        self.bias=nn.Parameter(-.6*(d[:,None]+d[None,:]).reshape(1,-1))
+        self.proj=nn.Linear(4,4)
+        self.qk=nn.Linear(64,32)
+        self.gated_v=nn.Linear(4,5)
+        self.mix=nn.Linear(4,4)
+    def angular(self,x,f,explicit=False):
+        # x = [B, N, H, W, 4]. At each pixel p, every i attends over ALL j.
+        # score(i,j,p) = q(k_i)·k(k_j)/4 + log(gate(signal_j,p)).
+        # Factorize the computation (not the softmax approximation) to avoid N*N*H*W storage.
+        b,n,h,w,_=x.shape
+        q,k=self.qk(f).chunk(2,-1)
+        logits=(q @ k.transpose(-1,-2))*.25
+        source=self.gated_v(x)
+        v=source[...,:4]
+        gate=.01+source[...,4:].sigmoid()
+        if explicit:
+            score=logits[:,None,None]+gate[...,0].permute(0,2,3,1).unsqueeze(3).log()
+            return (score.softmax(-1)@v.permute(0,2,3,1,4)).permute(0,3,1,2,4)
+        pair=logits.softmax(-1)
+        num=(pair@(v*gate).reshape(b,n,-1)).view(b,n,h,w,4)
+        den=(pair@gate.reshape(b,n,-1)).view(b,n,h,w,1)
+        return num/den
+    def forward(self,x,f):
+        b,n,h,w,c=x.shape
+        qkv=self.qkv(x).view(b*n,h,w,3,1,c)
+        op=network.Sliding.apply if network.lib is not None else network.reference
+        v=op(qkv,self.bias,3,1).reshape(b,n,h-2,w-2,c)
+        x=x[:,:,1:-1,1:-1]+.5*F.silu(self.proj(v))
+        return x+.5*F.silu(self.mix(self.angular(x,f)))
+

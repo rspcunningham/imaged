@@ -1,0 +1,10 @@
+Verified difference-loss scale, common/difference decomposition, gradients.
+point0 1 seconds 0.2 ordinary 0.51099 pair 0.15889 difference 0.12695
+alt0 1 seconds 0.9 ordinary 0.47940 pair 0.13750 difference 0.12695
+point0 2 seconds 1.0 ordinary 0.46650 pair 0.09995 difference 0.11054
+alt0 2 seconds 1.2 ordinary 0.44430 pair 0.08852 difference 0.11053
+point4 1 seconds 0.0 ordinary 0.51099 pair 0.15889 difference 0.12695
+alt4 1 seconds 0.4 ordinary 0.47940 pair 0.13750 difference 0.12695
+point4 2 seconds 0.5 ordinary 0.46645 pair 0.10000 difference 0.11054
+alt4 2 seconds 0.9 ordinary 0.44430 pair 0.08854 difference 0.11053
+Identical initial predictions and batches confirmed, different weight updates.
