@@ -1,0 +1,55 @@
+begin Tue Dec 15 14:20:49 2026
+scenes 128 15.29
+scenes 256 30.45
+scenes 384 44.66
+scenes 512 58.66
+scenes 640 72.48
+scenes 768 85.6
+scenes 896 99.16
+scenes 1024 113.06
+train_pairs 128 113.16
+train_pairs 256 113.26
+train_pairs 384 113.35
+train_pairs 512 113.45
+train_pairs 640 113.54
+train_pairs 768 113.63
+train_pairs 896 113.74
+train_pairs 1024 113.83
+train_pairs 1152 113.93
+train_pairs 1280 114.04
+train_pairs 1408 114.13
+train_pairs 1536 114.24
+train_pairs 1664 114.33
+train_pairs 1792 114.42
+train_pairs 1920 114.52
+train_pairs 2048 114.64
+train_pairs 2176 114.75
+train_pairs 2304 114.89
+train_pairs 2432 115.02
+train_pairs 2560 115.13
+train_pairs 2688 115.26
+train_pairs 2816 115.37
+train_pairs 2944 115.48
+train_pairs 3072 115.6
+train_pairs 3200 115.73
+train_pairs 3328 115.86
+train_pairs 3456 115.99
+train_pairs 3584 116.11
+train_pairs 3712 116.23
+train_pairs 3840 116.38
+train_pairs 3968 116.55
+train_pairs 4096 116.72
+ready Tue Dec 15 14:22:46 2026
+Process ForkProcess-5:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/imaged-turn/bank.py", line 65, in run
+    fit.train(images,coords,targets,orders,px,pk,pt)
+    ^^^^^^^^^
+AttributeError: module 'fit' has no attribute 'train'
+exit 1 Tue Dec 15 14:22:46 2026

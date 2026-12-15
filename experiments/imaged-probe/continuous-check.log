@@ -1,0 +1,7 @@
+results/continuous maximum permutation error 2.2858381271362305e-05 identical-pair discrepancy 2.5033950805664062e-06
+intact [0.99609 0.917   0.95684 0.02336]
+constant_skip [0.99609 0.917   0.95684 0.03558]
+order [0.99609 0.917   0.95684 0.02336]
+collapse [ 0.5     -0.      -0.       0.08348]
+zero_product [0.86133 0.32861 0.52758 0.0481 ]
+reverse_product [ 0.09375 -0.41319 -1.03756  0.08801]

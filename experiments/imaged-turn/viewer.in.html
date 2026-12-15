@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1×1 · Learning illumination direction</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:2080px;color:#122f42;font:16px/1.5 system-ui,sans-serif;padding:clamp(14px,2.5vw,40px)}
+h1{font-size:clamp(25px,2.4vw,39px);letter-spacing:-.04em;line-height:1.12;margin:8px 0 14px}
+b{font-size:12px;letter-spacing:.14em;color:#007068;text-transform:uppercase}p{color:#435f75;margin:5px 0 13px}
+button,select{border:1px solid #b5c8d4;background:white;border-radius:6px;font:600 14px system-ui;color:#173950;padding:9px 13px;cursor:pointer}
+button:hover,select:hover{background:#eef7f8}button[aria-pressed=true]{background:#173950;color:white;border-color:#173950}
+nav,.options,label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav{border-top:1px solid #dee6ed;justify-content:space-between;padding:17px 0 11px}
+label{font-size:14px;font-weight:600;color:#3e5868}
+#grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:14px;margin:21px 0 12px}
+canvas{width:100%;display:block;background:#eff2f5}
+h3{border-left:4px solid var(--col);color:var(--col);padding-left:7px;margin:0;min-height:1.5em;line-height:1.2;font-size:clamp(14px,0.9vw,21px);white-space:normal}
+article small{display:block;color:#3c5c73;font-variant-numeric:tabular-nums;font-size:clamp(12px,.92vw,16px);margin:4px 0 10px;min-height:3em}
+#grid.expanded{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.expanded article:nth-child(5){grid-column:auto}
+#grid.expanded article small{min-height:1.5em}
+footer{border-top:1px solid #dee6ed;padding:11px 0;margin-top:24px;font-size:14px}
+#status{font-weight:560;font-size:15px} [hidden]{display:none!important}
+@media(max-width:1120px){#grid,#grid.expanded{grid-template-columns:repeat(3,minmax(0,1fr))}article:nth-child(5){grid-column:auto}#grid.expanded article small{min-height:3em}}
+@media(max-width:680px){#grid,#grid.expanded{grid-template-columns:repeat(2,minmax(0,1fr))}#grid article:nth-child(5),#grid.expanded article:nth-child(5){grid-column:auto}}
+</style>
+<header><b>ImAGeD &nbsp; / &nbsp; 1×1 model &nbsp; / &nbsp; Disk + fine</b>
+<h1>Do rotated training pairs improve recovery of fine detail?</h1>
+<p>F is the starting model. O gets more ordinary scenes. Compare P with L, R with T and U with V to isolate the effect of difference loss (Δ). R and T rotate the training pairs. U and V also randomize paired light positions.</p></header>
+<nav><div id="tabs" class="options"></div><button id="size" aria-pressed="false">Larger panels</button></nav>
+<div class="options"><button id="full">Full pattern</button><button id="bars">Finest bars</button><button id="edge">Square edge</button>
+<button id="X">Erase vertical</button><button id="Y">Erase horizontal</button>
+<label>White level<select id="limits"><option value="0">Standard</option><option value="1">1×</option><option value="1.7">1.7×</option><option value="3">3×</option></select></label></div>
+<section id="grid"></section><p id="status" aria-live="polite">Loading measurements…</p>
+<footer><p>July is a real measurement with ring 3 excluded. The other panels show simulations. Each page shows the first setup of that type. Scores describe just the setup shown.</p>
+<p>Angled layouts keep the radius of every light and draw new angles. Disk layouts draw new angles and radii uniformly over the disk area. A centre light is always present.</p>
+<p>All previews use 8-bit amplitude with common limits. Scores use full-precision outputs. The page runs offline.</p></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('data').textContent);
+const items=data.titles.map((t,i)=>{
+ const a=document.createElement('article'),h=document.createElement('h3'),s=document.createElement('small'),v=document.createElement('canvas');
+ a.style.setProperty('--col',data.colors[i]);a.append(h,s,v);el('grid').appendChild(a);return {h,s,v}
+});
+const modes=['full','bars','edge','X','Y'];
+let version=0,page=0,mode='full',active=null,large=false;
+async function decode(array){
+ return Promise.all(array.map(async([w,h,s])=>{
+    const stream=new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate'));
+    const z=new Uint8Array(await new Response(stream).arrayBuffer());
+    if(z.length!==w*h)throw Error('unexpected frame length');
+    return {w,h,z}
+ }))
+}
+const tabs=data.charts.map((d,i)=>{
+ const b=document.createElement('button');b.textContent=d.title;b.onclick=()=>load(i,mode);el('tabs').appendChild(b);return b
+});
+function render(){
+ if(!active)return;
+ const {d,frames,post,score}=active,real=d.test==='july';
+ const boxes=mode==='bars'?(real?[[94/240,215/325,30/240,18/325]]:[341,470].map(y=>[460/576,(y-32)/576,64/576,64/576])):
+ mode==='edge'?(real?[[33/240,87/325,52/240,32/325]]:[[14/576,35/576,116/576,71/576]]):[[0,0,1,1]];
+ const limit=Number(el('limits').value)||(real&&mode==='full'?1.30:1.7);
+ items.forEach(({h,s,v},i)=>{
+    h.textContent=i===0&&real?'Centre LED':data.titles[i];s.textContent=score[i];v.setAttribute('aria-label',h.textContent+' '+mode);
+    const n=post?2:boxes.length;
+    const dw=post?330:Math.round(boxes[0][2]*(real?960:576)),dh=post?330:Math.round(boxes[0][3]*(real?1300:576));
+    const scale=Math.max(1,Math.floor(640/(n*dw)));v.width=dw*scale*n;v.height=dh*scale;
+    const ctx=v.getContext('2d');ctx.imageSmoothingEnabled=real&&i===0;
+    for(let j=0;j<n;j++){
+      const {w,h:height,z}=j>0&&post?post[i]:frames[i],cv=document.createElement('canvas');cv.width=w;cv.height=height;
+      const cc=cv.getContext('2d'),im=cc.createImageData(w,height);
+      for(let k=0;k<z.length;k++){
+        im.data[4*k]=im.data[4*k+1]=im.data[4*k+2]=4*z[k]*z[k]/(255*limit);im.data[4*k+3]=255
+      }
+      cc.putImageData(im,0,0);
+      const [x,y,dx,dy]=boxes[post?0:j];
+      ctx.drawImage(cv,x*w,y*height,dx*w,dy*height,j*dw*scale,0,dw*scale,dh*scale)
+    }
+ });
+ el('status').textContent=post?'Left shows the original triplet. Right shows the measurements reconstructed after erasing its middle stripe. The ideal increase is +100% of white.':
+ real?'Contrast measures the strength at the expected spacing. It cannot verify stripe position without a high-resolution reference.':
+ 'Error is intensity RMSE at the finest triplets. Rim is excess brightness at plain edges. Both scores favour values near zero.';
+}
+async function load(i,m){
+ const ticket=++version;active=null;page=i;
+ const d=data.charts[i];if(!d.deletion&&['X','Y'].includes(m))m='full';mode=m;
+ tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ modes.forEach(k=>el(k).setAttribute('aria-pressed',k===m));el('X').hidden=el('Y').hidden=!d.deletion;
+ const special=d.deletion?.[m];
+ const frames=await decode(special?special.before:d.frames),post=special?await decode(special.after):null;
+ if(ticket!==version)return;
+ active={d,frames,post,score:special?special.score:d.score};render()
+}
+modes.forEach(k=>el(k).onclick=()=>load(page,k));
+el('limits').onchange=render;
+el('size').onclick=()=>{large=!large;el('size').setAttribute('aria-pressed',large);el('grid').classList.toggle('expanded',large)};
+load(0,'full');
+</script></html>

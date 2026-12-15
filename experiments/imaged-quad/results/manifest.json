@@ -1,0 +1,22 @@
+{
+  "steps": 2048,
+  "weights": {
+    "Q": "ddb56e877a330b2ea96ca00129fdd58ba2ad826676b16757480f65480a9727fe",
+    "D": "cd5581dbbb6365359d97258000ebc675daed9f10bce4ee0e853a16bb786a33fd",
+    "A": "40782a2859cfc472aa665842709c5c2a5287d6dc05a0c72fa15f94d23dfca53a",
+    "N": "81fa195d57e359056c3964583616c9dd5e3677004f56f173e693e9cc36022b73"
+  },
+  "controls": {
+    "Q": "T",
+    "D": "V",
+    "A": "V",
+    "N": "U"
+  },
+  "initial": "ae09b48a305da8d613609c968ed39b0f4313f8cf96585136131f3e2af2303ffb",
+  "inputs": {
+    "Q": "b2c852319d5887f30333a414b6fa27eaf26a50741c8fde98937f081d0f93ad53",
+    "D": "82e8b3fb393595855be08402c4bd95db4c2021e4eac8bfd8c7c39786bf2bc84a",
+    "A": "82e8b3fb393595855be08402c4bd95db4c2021e4eac8bfd8c7c39786bf2bc84a",
+    "N": "82e8b3fb393595855be08402c4bd95db4c2021e4eac8bfd8c7c39786bf2bc84a"
+  }
+}
